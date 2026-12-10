@@ -1,0 +1,21 @@
+{
+  "horizon_hours_observed": [
+    336.0
+  ],
+  "train_valid_overlap": 0,
+  "train_test_overlap": 0,
+  "valid_test_overlap": 0,
+  "feature_leakage_candidates": [],
+  "fold_test_year": 2023,
+  "embargo_hours": 168,
+  "excluded_missing_targets": {
+    "TRAIN": 566,
+    "VALID": 0,
+    "TEST": 6
+  },
+  "excluded_calendar_features": [
+    "day",
+    "dayofweek"
+  ],
+  "status": "PASS"
+}

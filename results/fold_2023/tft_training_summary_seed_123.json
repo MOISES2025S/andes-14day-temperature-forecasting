@@ -1,0 +1,258 @@
+{
+  "model": "TFT",
+  "pipeline_version": "v06.2",
+  "seed": 123,
+  "selected_config_id": 0,
+  "params": {
+    "hidden_size": 16,
+    "hidden_continuous_size": 8,
+    "attention_head_size": 4,
+    "dropout": 0.1,
+    "learning_rate": 0.001
+  },
+  "loss": "QuantileLoss",
+  "quantiles": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "device": "gpu",
+  "gpu": "Tesla T4",
+  "precision": "32-true",
+  "tag": "seed_123",
+  "fidelity": {
+    "max_epochs": 7,
+    "patience": 2,
+    "train_window_fraction": 0.25
+  },
+  "n_parameters": 35887,
+  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2023_20261207_194247_813326/models/TFT_seed_123/TFT_seed_123-epoch=04-val_loss=0.8972.ckpt",
+  "best_val_quantile_loss": 0.8971768617630005,
+  "fit_seconds": 479.37259835600344,
+  "epochs_ran": 7,
+  "global_step": 938,
+  "epochs": [
+    {
+      "tag": "seed_123",
+      "epoch": 0,
+      "seconds": 68.76,
+      "train_loss": null,
+      "val_loss": 0.9247709512710571,
+      "ram_available_gb": 7.66
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 1,
+      "seconds": 67.95,
+      "train_loss": 0.9607810378074646,
+      "val_loss": 0.9192668795585632,
+      "ram_available_gb": 7.645
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 2,
+      "seconds": 68.03,
+      "train_loss": 0.8661644458770752,
+      "val_loss": 0.9348803162574768,
+      "ram_available_gb": 7.636
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 3,
+      "seconds": 68.08,
+      "train_loss": 0.8553777933120728,
+      "val_loss": 0.9030623435974121,
+      "ram_available_gb": 7.637
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 4,
+      "seconds": 68.3,
+      "train_loss": 0.8426917791366577,
+      "val_loss": 0.8971768617630005,
+      "ram_available_gb": 7.628
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 5,
+      "seconds": 68.18,
+      "train_loss": 0.8351945877075195,
+      "val_loss": 0.9048606157302856,
+      "ram_available_gb": 7.626
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 6,
+      "seconds": 67.84,
+      "train_loss": 0.8275874257087708,
+      "val_loss": 0.9105051159858704,
+      "ram_available_gb": 7.623
+    }
+  ],
+  "throughput_probe": null,
+  "gpu_peak_memory_gb": 1.45,
+  "reused_marker": false,
+  "reused_from_hpo_trial": false,
+  "alignment": {
+    "VALID": {
+      "n_origins": 8256,
+      "origin_min": 35064,
+      "origin_max": 43319,
+      "target_min": 35400,
+      "target_max": 43655,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8256,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 0,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 3.5078938864785414e-07
+    },
+    "TEST": {
+      "n_origins": 8418,
+      "origin_min": 43824,
+      "origin_max": 52247,
+      "target_min": 44160,
+      "target_max": 52583,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8418,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 6,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 2.3819644834333076e-07
+    }
+  },
+  "inference": {
+    "VALID": {
+      "batches": 33,
+      "batch_size": 256,
+      "seconds": 26.35,
+      "min_ram_available_gb": 7.788
+    },
+    "TEST": {
+      "batches": 33,
+      "batch_size": 256,
+      "seconds": 26.641,
+      "min_ram_available_gb": 7.791
+    }
+  },
+  "implementation_audit": {
+    "tag": "H336_seed_123",
+    "split": "TEST",
+    "fold_test_year": 2023,
+    "seed": 123,
+    "pipeline_version": "v06.2",
+    "created_utc": "2026-12-07T20:15:27.931188+00:00",
+    "horizon_hours": 336,
+    "hourly_grid_ok": true,
+    "hourly_grid_breaks": 0,
+    "loss_class": "QuantileLoss",
+    "loss_quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "loss_ok": true,
+    "train_groups": {
+      "HUAYAO": {
+        "mean": -0.002736497745374254,
+        "std": 1.9758407950372872,
+        "n": 34896
+      }
+    },
+    "normalizer_class": "GroupNormalizer",
+    "normalizer_per_group": [
+      {
+        "group": "HUAYAO",
+        "center": -0.0027364976704120636,
+        "scale": 1.9768173694610596,
+        "train_mean": -0.002736497745374254,
+        "train_std": 1.9758407950372872,
+        "ok": true
+      }
+    ],
+    "output_transformer_class": "GroupNormalizer",
+    "output_transformer_matches_dataset": true,
+    "batches_used": 8,
+    "windows_used": 2048,
+    "decoder_alignment_max_abs_diff": 2.3819644834333076e-07,
+    "target_scale_max_rel_dev": 0.0004942417144775391,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3819644834333076e-07,
+    "encoder_roundtrip_max_abs_diff": 2.384185791015625e-07,
+    "inverse_transform_probe_max_abs_diff": 7.078051567077637e-08,
+    "RMSE_lead1_base": 1.6848866934552122,
+    "RMSE_lead1_perm_target": 1.6999438008430343,
+    "RMSE_lead1_perm_unknown": 1.7276616162073886,
+    "RMSE_lead3_base": 1.7139173221455921,
+    "RMSE_lead3_perm_target": 1.7204968947497612,
+    "RMSE_lead3_perm_unknown": 1.7278118556374182,
+    "RMSE_lead6_base": 1.7319674273885792,
+    "RMSE_lead6_perm_target": 1.7361547067557392,
+    "RMSE_lead6_perm_unknown": 1.7372566565730498,
+    "RMSE_lead12_base": 1.7389454175596823,
+    "RMSE_lead12_perm_target": 1.7381784293688085,
+    "RMSE_lead12_perm_unknown": 1.7607273325577173,
+    "RMSE_lead24_base": 1.7420580136554467,
+    "RMSE_lead24_perm_target": 1.742134248630539,
+    "RMSE_lead24_perm_unknown": 1.7646533039669745,
+    "RMSE_lead168_base": 1.7859338914847103,
+    "RMSE_lead168_perm_target": 1.7807643970075617,
+    "RMSE_lead168_perm_unknown": 1.7908924800327426,
+    "RMSE_lead336_base": 1.7866600869008835,
+    "RMSE_lead336_perm_target": 1.7791915917556398,
+    "RMSE_lead336_perm_unknown": 1.7953002003613623,
+    "lead1_RMSE_ratio_perm_target_over_base": 1.0089365697089958,
+    "mean_abs_change_lead1_when_target_permuted": 0.057700999625296845,
+    "uses_recent_target_information": false,
+    "pred_median_lead1_sd": 0.2950530241599357,
+    "target_lead1_sd": 1.7304688734941234,
+    "critical_failures": [],
+    "warnings": [
+      "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
+    ],
+    "status": "WARNING",
+    "methodologically_validated": true
+  },
+  "encoder_hours": 168,
+  "horizon_hours": 336,
+  "batch_size": 64,
+  "eval_batch_size": 256,
+  "patience": 2,
+  "dataloader_workers": 1,
+  "deterministic_algorithms_strict": false,
+  "seed_controlled": true,
+  "known_reals": [
+    "month",
+    "hour",
+    "dayofyear",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "unknown_reals": [
+    "target",
+    "HR",
+    "RR",
+    "PP",
+    "FF",
+    "DD_sin",
+    "DD_cos",
+    "DPD",
+    "CLIM_ONI"
+  ],
+  "inference_method": "streaming forward; se conservan solo cuantiles del horizonte objetivo y agregados por horizonte"
+}
