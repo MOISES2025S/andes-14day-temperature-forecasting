@@ -1,0 +1,52 @@
+{
+  "created_utc": "2026-12-07T20:54:11.838602+00:00",
+  "pipeline_version": "v06.2",
+  "tft_validation_by_year": {
+    "2025": "WARNING",
+    "2024": "WARNING",
+    "2023": "WARNING"
+  },
+  "tft_methodologically_validated_all_years": true,
+  "code_version": "v1.0.0",
+  "test_years": [
+    2023,
+    2024,
+    2025
+  ],
+  "runs": {
+    "2023": {
+      "run_id": "C17_ANDEAN_V06_F2023_20261207_194247_813326",
+      "status": "COMPLETE",
+      "train_end": "2021-12-31 23:00:00",
+      "valid_end": "2022-12-31 23:00:00",
+      "test_end": "2023-12-31 23:00:00",
+      "processed_parquet_sha256": "b8170f4eeb56223c683ec5c66860d8fde83b3d4000f952acdadc6e8e15446b4b"
+    },
+    "2024": {
+      "run_id": "C17_ANDEAN_V06_F2024_20261207_165711_771560",
+      "status": "COMPLETE",
+      "train_end": "2022-12-31 23:00:00",
+      "valid_end": "2023-12-31 23:00:00",
+      "test_end": "2024-12-31 23:00:00",
+      "processed_parquet_sha256": "c70994f79050e6a653ae54945dacada186561a10aadba27690aa02a267d5ae9c"
+    },
+    "2025": {
+      "run_id": "C17_ANDEAN_V06_F2025_20261207_144609_401483",
+      "status": "COMPLETE",
+      "train_end": "2023-12-31 23:00:00",
+      "valid_end": "2024-12-31 23:00:00",
+      "test_end": "2025-12-31 23:00:00",
+      "processed_parquet_sha256": "cd8bb1bec8a09f3a6679913c7911526d021dfae75233fe1a3d3c61e34e9848ab"
+    }
+  },
+  "bootstrap": {
+    "block_hours": 336,
+    "repetitions": 2000,
+    "stratified_by_year": true
+  },
+  "dm": {
+    "hac_lag": 335,
+    "hln": true,
+    "holm": true
+  }
+}
