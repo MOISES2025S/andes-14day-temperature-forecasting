@@ -1,0 +1,227 @@
+{
+  "model": "TFT",
+  "pipeline_version": "v06.2",
+  "seed": 42,
+  "selected_config_id": 0,
+  "params": {
+    "hidden_size": 16,
+    "hidden_continuous_size": 8,
+    "attention_head_size": 4,
+    "dropout": 0.1,
+    "learning_rate": 0.001
+  },
+  "loss": "QuantileLoss",
+  "quantiles": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "device": "gpu",
+  "gpu": "Tesla T4",
+  "precision": "32-true",
+  "tag": "seed_42",
+  "fidelity": {
+    "max_epochs": 7,
+    "patience": 2,
+    "train_window_fraction": 0.25
+  },
+  "n_parameters": 35887,
+  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/models/TFT_seed_42/TFT_seed_42-epoch=00-val_loss=0.9283.ckpt",
+  "best_val_quantile_loss": 0.9282762408256531,
+  "fit_seconds": 273.3697228699998,
+  "epochs_ran": 3,
+  "global_step": 606,
+  "epochs": [
+    {
+      "tag": "seed_42",
+      "epoch": 0,
+      "seconds": 91.03,
+      "train_loss": null,
+      "val_loss": 0.9282762408256531,
+      "ram_available_gb": 7.207
+    },
+    {
+      "tag": "seed_42",
+      "epoch": 1,
+      "seconds": 90.77,
+      "train_loss": 0.9565367102622986,
+      "val_loss": 0.9308956265449524,
+      "ram_available_gb": 7.189
+    },
+    {
+      "tag": "seed_42",
+      "epoch": 2,
+      "seconds": 90.69,
+      "train_loss": 0.8693466782569885,
+      "val_loss": 0.9506757855415344,
+      "ram_available_gb": 7.184
+    }
+  ],
+  "throughput_probe": null,
+  "gpu_peak_memory_gb": 1.4501,
+  "reused_marker": false,
+  "reused_from_hpo_trial": false,
+  "alignment": {
+    "VALID": {
+      "n_origins": 8209,
+      "origin_min": 52584,
+      "origin_max": 60863,
+      "target_min": 52920,
+      "target_max": 61199,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8209,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 71,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 3.396199552696544e-07
+    },
+    "TEST": {
+      "n_origins": 8369,
+      "origin_min": 61368,
+      "origin_max": 69791,
+      "target_min": 61704,
+      "target_max": 70127,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8369,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 55,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 4.553682089181166e-07
+    }
+  },
+  "inference": {
+    "VALID": {
+      "batches": 33,
+      "batch_size": 256,
+      "seconds": 25.638,
+      "min_ram_available_gb": 7.191
+    },
+    "TEST": {
+      "batches": 33,
+      "batch_size": 256,
+      "seconds": 26.378,
+      "min_ram_available_gb": 7.162
+    }
+  },
+  "implementation_audit": {
+    "tag": "H336_seed_42",
+    "split": "TEST",
+    "fold_test_year": 2025,
+    "seed": 42,
+    "pipeline_version": "v06.2",
+    "created_utc": "2026-12-07T15:32:39.908092+00:00",
+    "horizon_hours": 336,
+    "hourly_grid_ok": true,
+    "hourly_grid_breaks": 0,
+    "loss_class": "QuantileLoss",
+    "loss_quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "loss_ok": true,
+    "train_groups": {
+      "HUAYAO": {
+        "mean": -0.0007600112776448203,
+        "std": 2.001354609915567,
+        "n": 52416
+      }
+    },
+    "normalizer_class": "GroupNormalizer",
+    "normalizer_per_group": [
+      {
+        "group": "HUAYAO",
+        "center": -0.0007600113749504089,
+        "scale": 2.002331256866455,
+        "train_mean": -0.0007600112776448203,
+        "train_std": 2.001354609915567,
+        "ok": true
+      }
+    ],
+    "output_transformer_class": "GroupNormalizer",
+    "output_transformer_matches_dataset": true,
+    "batches_used": 8,
+    "windows_used": 2048,
+    "decoder_alignment_max_abs_diff": 2.3521505454482394e-07,
+    "target_scale_max_rel_dev": 0.00048792362213134766,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3521505454482394e-07,
+    "encoder_roundtrip_max_abs_diff": 2.9802322387695312e-08,
+    "inverse_transform_probe_max_abs_diff": 6.705522537231445e-08,
+    "RMSE_lead1_base": 1.7881024507541512,
+    "RMSE_lead1_perm_target": 1.7867182358304938,
+    "RMSE_lead1_perm_unknown": 1.7842809304821103,
+    "RMSE_lead3_base": 1.7904804382633763,
+    "RMSE_lead3_perm_target": 1.7895343410384588,
+    "RMSE_lead3_perm_unknown": 1.7880467682064431,
+    "RMSE_lead6_base": 1.7914311109261594,
+    "RMSE_lead6_perm_target": 1.7909929946367174,
+    "RMSE_lead6_perm_unknown": 1.7895769750813109,
+    "RMSE_lead12_base": 1.7923019131546276,
+    "RMSE_lead12_perm_target": 1.7918126011237216,
+    "RMSE_lead12_perm_unknown": 1.7904587087920854,
+    "RMSE_lead24_base": 1.7847319929406302,
+    "RMSE_lead24_perm_target": 1.7841031884483285,
+    "RMSE_lead24_perm_unknown": 1.7832683249153962,
+    "RMSE_lead168_base": 1.7392389842564064,
+    "RMSE_lead168_perm_target": 1.73925875933984,
+    "RMSE_lead168_perm_unknown": 1.739275903146513,
+    "RMSE_lead336_base": 1.7316602489082766,
+    "RMSE_lead336_perm_target": 1.7316464973305685,
+    "RMSE_lead336_perm_unknown": 1.7298201572072767,
+    "lead1_RMSE_ratio_perm_target_over_base": 0.9992258749362636,
+    "mean_abs_change_lead1_when_target_permuted": 0.008882981279839441,
+    "uses_recent_target_information": false,
+    "pred_median_lead1_sd": 0.056530741493720955,
+    "target_lead1_sd": 1.7794770321713307,
+    "critical_failures": [],
+    "warnings": [
+      "Escala de salida atípica a 1 h: DE pred 0.057 vs DE obs 1.779.",
+      "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
+    ],
+    "status": "WARNING",
+    "methodologically_validated": true
+  },
+  "encoder_hours": 168,
+  "horizon_hours": 336,
+  "batch_size": 64,
+  "eval_batch_size": 256,
+  "patience": 2,
+  "dataloader_workers": 1,
+  "deterministic_algorithms_strict": false,
+  "seed_controlled": true,
+  "known_reals": [
+    "month",
+    "hour",
+    "dayofyear",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "unknown_reals": [
+    "target",
+    "HR",
+    "RR",
+    "PP",
+    "FF",
+    "DD_sin",
+    "DD_cos",
+    "DPD",
+    "CLIM_ONI"
+  ],
+  "inference_method": "streaming forward; se conservan solo cuantiles del horizonte objetivo y agregados por horizonte"
+}

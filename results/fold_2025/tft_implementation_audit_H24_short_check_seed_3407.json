@@ -1,0 +1,73 @@
+{
+  "tag": "H24_short_check_seed_3407",
+  "split": "TEST",
+  "fold_test_year": 2025,
+  "seed": 3407,
+  "pipeline_version": "v06.2",
+  "created_utc": "2026-12-07T16:40:19.132445+00:00",
+  "horizon_hours": 24,
+  "hourly_grid_ok": true,
+  "hourly_grid_breaks": 0,
+  "loss_class": "QuantileLoss",
+  "loss_quantiles": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "loss_ok": true,
+  "train_groups": {
+    "HUAYAO": {
+      "mean": -0.0007600112776448203,
+      "std": 2.001354609915567,
+      "n": 52416
+    }
+  },
+  "normalizer_class": "GroupNormalizer",
+  "normalizer_per_group": [
+    {
+      "group": "HUAYAO",
+      "center": -0.0007600113749504089,
+      "scale": 2.002331256866455,
+      "train_mean": -0.0007600112776448203,
+      "train_std": 2.001354609915567,
+      "ok": true
+    }
+  ],
+  "output_transformer_class": "GroupNormalizer",
+  "output_transformer_matches_dataset": true,
+  "batches_used": 8,
+  "windows_used": 2048,
+  "decoder_alignment_max_abs_diff": 2.3521505454482394e-07,
+  "target_scale_max_rel_dev": 0.00048792362213134766,
+  "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3521505454482394e-07,
+  "encoder_roundtrip_max_abs_diff": 2.9802322387695312e-08,
+  "inverse_transform_probe_max_abs_diff": 6.705522537231445e-08,
+  "RMSE_lead1_base": 0.9676850717353913,
+  "RMSE_lead1_perm_target": 2.1494636482515026,
+  "RMSE_lead1_perm_unknown": 2.1440428917754715,
+  "RMSE_lead3_base": 1.4690643288251874,
+  "RMSE_lead3_perm_target": 1.9763640504391127,
+  "RMSE_lead3_perm_unknown": 2.011616418733719,
+  "RMSE_lead6_base": 1.6155461896350665,
+  "RMSE_lead6_perm_target": 1.7679731818618127,
+  "RMSE_lead6_perm_unknown": 1.8167622879537895,
+  "RMSE_lead12_base": 1.6930351616129984,
+  "RMSE_lead12_perm_target": 1.7663852740732207,
+  "RMSE_lead12_perm_unknown": 1.805246793325689,
+  "RMSE_lead24_base": 1.7252082288758224,
+  "RMSE_lead24_perm_target": 1.745940254971398,
+  "RMSE_lead24_perm_unknown": 1.7882213921119887,
+  "lead1_RMSE_ratio_perm_target_over_base": 2.2212429550006147,
+  "mean_abs_change_lead1_when_target_permuted": 1.4150596824055413,
+  "uses_recent_target_information": true,
+  "pred_median_lead1_sd": 1.4100590163129063,
+  "target_lead1_sd": 1.7794770321713307,
+  "critical_failures": [],
+  "warnings": [],
+  "status": "PASS",
+  "methodologically_validated": true
+}

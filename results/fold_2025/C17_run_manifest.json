@@ -1,0 +1,580 @@
+{
+  "project": "C17-ANDEAN",
+  "pipeline_version": "v06.2",
+  "run_id": "C17_ANDEAN_V06_F2025_20261207_144609_401483",
+  "experiment_status": "COMPLETE",
+  "source_csv": "/content/drive/MyDrive/C-17-ANDEAN/data/IGP_EstacionEMA_data_2018_2025.csv",
+  "source_csv_sha256": "16eac745a96277b467300e461a7be5fd57df07228ed9d0c798d14d4d2222f410",
+  "raw_parquet": "/content/drive/MyDrive/C-17-ANDEAN/data/IGP_EstacionEMA_data_2018_2025_raw_zstd.parquet",
+  "raw_parquet_sha256": "037851a50f0917a086d2ce0cc01acc3fb55fca286d24099f585d18c6546c10c3",
+  "processed_parquet": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/data/dataset_huayao_preprocessed_zstd.parquet",
+  "processed_parquet_sha256": "cd8bb1bec8a09f3a6679913c7911526d021dfae75233fe1a3d3c61e34e9848ab",
+  "raw_shape": [
+    70128,
+    12
+  ],
+  "processed_shape": [
+    70128,
+    87
+  ],
+  "feature_count": 79,
+  "features": [
+    "month",
+    "hour",
+    "TT",
+    "HR",
+    "RR",
+    "PP",
+    "FF",
+    "dayofyear",
+    "TT_missing",
+    "HR_missing",
+    "RR_missing",
+    "PP_missing",
+    "FF_missing",
+    "DD_missing",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos",
+    "DD_sin",
+    "DD_cos",
+    "Td",
+    "DPD",
+    "TT_lag_1",
+    "HR_lag_1",
+    "PP_lag_1",
+    "DPD_lag_1",
+    "TT_lag_3",
+    "HR_lag_3",
+    "PP_lag_3",
+    "DPD_lag_3",
+    "TT_lag_6",
+    "HR_lag_6",
+    "PP_lag_6",
+    "DPD_lag_6",
+    "TT_lag_12",
+    "HR_lag_12",
+    "PP_lag_12",
+    "DPD_lag_12",
+    "TT_lag_24",
+    "HR_lag_24",
+    "PP_lag_24",
+    "DPD_lag_24",
+    "TT_lag_48",
+    "HR_lag_48",
+    "PP_lag_48",
+    "DPD_lag_48",
+    "TT_lag_72",
+    "HR_lag_72",
+    "PP_lag_72",
+    "DPD_lag_72",
+    "TT_lag_168",
+    "HR_lag_168",
+    "PP_lag_168",
+    "DPD_lag_168",
+    "TT_roll_mean_6",
+    "TT_roll_std_6",
+    "HR_roll_mean_6",
+    "DPD_roll_mean_6",
+    "TT_roll_mean_12",
+    "TT_roll_std_12",
+    "HR_roll_mean_12",
+    "DPD_roll_mean_12",
+    "TT_roll_mean_24",
+    "TT_roll_std_24",
+    "HR_roll_mean_24",
+    "DPD_roll_mean_24",
+    "TT_roll_mean_72",
+    "TT_roll_std_72",
+    "HR_roll_mean_72",
+    "DPD_roll_mean_72",
+    "TT_roll_mean_168",
+    "TT_roll_std_168",
+    "HR_roll_mean_168",
+    "DPD_roll_mean_168",
+    "CLIM_ONI",
+    "TT_climatology",
+    "TT_anomaly"
+  ],
+  "seeds": [
+    42,
+    123,
+    2025,
+    3407
+  ],
+  "hpo_seed": 42,
+  "quantiles": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "encoder_hours": 168,
+  "horizon_hours": 336,
+  "train_start": "2018-01-01 00:00:00",
+  "train_end": "2023-12-31 23:00:00",
+  "valid_end": "2024-12-31 23:00:00",
+  "test_end": "2025-12-31 23:00:00",
+  "fold_test_year": 2025,
+  "is_primary_fold": true,
+  "embargo_hours": 168,
+  "exclude_missing_targets": true,
+  "excluded_calendar_features": [
+    "day",
+    "dayofweek"
+  ],
+  "code_version": "v1.0.0",
+  "hardware": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "torch": "2.14.1+cu130",
+    "cuda_available": true,
+    "gpu_name": "Tesla T4",
+    "gpu_memory_gb": 14.56,
+    "cuda_version": "13.0"
+  },
+  "config": {
+    "resume_run_id": "AUTO",
+    "fast_q1_profile": true,
+    "neural_train_window_fraction": 0.25,
+    "tft_hpo_max_epochs": 3,
+    "tft_hpo_window_fraction": 0.25,
+    "fast_profile_sensitivity": true,
+    "dew_point_depression": true,
+    "climate_indices": true,
+    "ablations": true,
+    "seeds": [
+      42,
+      123,
+      2025,
+      3407
+    ],
+    "hpo_seed": 42,
+    "encoder_hours": 168,
+    "horizon_hours": 336,
+    "cv_test_years": [
+      2025,
+      2024,
+      2023
+    ],
+    "fold_test_year_setting": "AUTO",
+    "embargo_hours": 168,
+    "exclude_missing_targets": true,
+    "excluded_calendar_features": [
+      "day",
+      "dayofweek"
+    ],
+    "code_version": "v1.0.0",
+    "tft_short_horizon_check": true,
+    "frost_threshold_c": 0.0,
+    "pipeline_version": "v06.2",
+    "tft_short_horizon_hours": 24,
+    "tft_short_seeds": "ALL",
+    "tft_short_check_all_folds": true,
+    "tft_short_eval_leads": [
+      1,
+      3,
+      6,
+      12,
+      24
+    ],
+    "tft_short_boot_block_hours": 168,
+    "tft_audit_strict": true,
+    "tft_audit_norm_tol": 0.02,
+    "tft_align_tol": 0.0001,
+    "quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "prediction_intervals": {
+      "50": [
+        0.25,
+        0.75
+      ],
+      "80": [
+        0.1,
+        0.9
+      ],
+      "90": [
+        0.05,
+        0.95
+      ]
+    },
+    "run_hpo": true,
+    "hpo_trials_per_family": 4,
+    "bootstrap_block_hours": 336,
+    "bootstrap_repetitions": 2000,
+    "dm_hac_lag": 335,
+    "strict_completeness": false,
+    "tft_batch_size": 64,
+    "tft_eval_batch_size": 256,
+    "tft_patience": 2,
+    "tft_train_workers": 1,
+    "models": {
+      "Ridge": true,
+      "XGBoost": true,
+      "LightGBM": true,
+      "CatBoost": true,
+      "LightGBM_Q": true,
+      "LSTM": true,
+      "TFT": true
+    },
+    "fold_test_year": 2025,
+    "train_start": "2018-01-01 00:00:00",
+    "train_end": "2023-12-31 23:00:00",
+    "valid_end": "2024-12-31 23:00:00",
+    "test_end": "2025-12-31 23:00:00",
+    "is_primary_fold": true
+  },
+  "selected_hyperparameters": {
+    "Ridge": {
+      "config_id": 0,
+      "params": {
+        "alpha": 1.0
+      },
+      "rule": "min_valid_RMSE_anomaly"
+    },
+    "XGBoost": {
+      "config_id": 3,
+      "params": {
+        "max_depth": 3,
+        "learning_rate": 0.05,
+        "subsample": 0.7,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 1.0,
+        "min_child_weight": 20
+      },
+      "rule": "min_valid_RMSE_anomaly"
+    },
+    "LightGBM": {
+      "config_id": 2,
+      "params": {
+        "num_leaves": 63,
+        "learning_rate": 0.02,
+        "subsample": 0.85,
+        "colsample_bytree": 0.7,
+        "reg_lambda": 10.0,
+        "min_child_samples": 100
+      },
+      "rule": "min_valid_RMSE_anomaly"
+    },
+    "CatBoost": {
+      "config_id": 0,
+      "params": {
+        "depth": 7,
+        "learning_rate": 0.035,
+        "l2_leaf_reg": 3.0
+      },
+      "rule": "min_valid_RMSE_anomaly"
+    },
+    "LSTM": {
+      "config_id": 0,
+      "params": {
+        "hidden": 48,
+        "dropout": 0.15,
+        "lr": 0.001,
+        "weight_decay": 1e-05
+      },
+      "rule": "min_valid_RMSE_anomaly"
+    },
+    "TFT": {
+      "config_id": 0,
+      "params": {
+        "hidden_size": 16,
+        "hidden_continuous_size": 8,
+        "attention_head_size": 4,
+        "dropout": 0.1,
+        "learning_rate": 0.001
+      },
+      "rule": "min_valid_RMSE_anomaly"
+    }
+  },
+  "climate_indices": {
+    "enabled": true,
+    "sources": {
+      "ONI": {
+        "url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+        "file": "/content/drive/MyDrive/C-17-ANDEAN/data/climate_indices/oni.ascii.txt",
+        "status": "cache",
+        "sha256": "118c563331335c8649cdc2677e6be7ae89d1259d901345fcddbc2857af280f7f",
+        "coverage": [
+          "1950-01-01",
+          "2026-09-01"
+        ],
+        "availability_rule": "season centred on month m-2 for an origin in month m (ends at m-1)",
+        "rows_missing_before_fill": 0,
+        "train_median_fill": -0.31
+      },
+      "RMM": {
+        "url": "http://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt",
+        "error": "ValueError('INSUFFICIENT_COVERAGE: RMM termina en 2024-02-24, se requiere hasta 2025-12-30 (fin de TEST). Se excluye para no usar valores congelados por relleno hacia adelante.')",
+        "status": "INSUFFICIENT_COVERAGE"
+      }
+    },
+    "features": [
+      "CLIM_ONI"
+    ],
+    "train_summary": {
+      "CLIM_ONI": {
+        "count": 52584.0,
+        "mean": -0.078,
+        "std": 0.7323,
+        "min": -1.11,
+        "25%": -0.74,
+        "50%": -0.31,
+        "75%": 0.59,
+        "max": 1.74
+      }
+    },
+    "processed_parquet_sha256": "cd8bb1bec8a09f3a6679913c7911526d021dfae75233fe1a3d3c61e34e9848ab"
+  },
+  "climate_features": [
+    "CLIM_ONI"
+  ],
+  "dew_point_depression": true,
+  "model_failures": [],
+  "tft_methodological_validation": {
+    "fold_test_year": 2025,
+    "pipeline_version": "v06.2",
+    "overall_status": "WARNING",
+    "methodologically_validated": true,
+    "n_audits": 8,
+    "audits": [
+      {
+        "tag": "H24_short_check_seed_123",
+        "status": "PASS",
+        "n_critical": 0,
+        "n_warnings": 0,
+        "uses_recent_target_information": true
+      },
+      {
+        "tag": "H24_short_check_seed_2025",
+        "status": "PASS",
+        "n_critical": 0,
+        "n_warnings": 0,
+        "uses_recent_target_information": true
+      },
+      {
+        "tag": "H24_short_check_seed_3407",
+        "status": "PASS",
+        "n_critical": 0,
+        "n_warnings": 0,
+        "uses_recent_target_information": true
+      },
+      {
+        "tag": "H24_short_check_seed_42",
+        "status": "PASS",
+        "n_critical": 0,
+        "n_warnings": 0,
+        "uses_recent_target_information": true
+      },
+      {
+        "tag": "H336_seed_123",
+        "status": "WARNING",
+        "n_critical": 0,
+        "n_warnings": 1,
+        "uses_recent_target_information": false
+      },
+      {
+        "tag": "H336_seed_2025",
+        "status": "WARNING",
+        "n_critical": 0,
+        "n_warnings": 1,
+        "uses_recent_target_information": false
+      },
+      {
+        "tag": "H336_seed_3407",
+        "status": "WARNING",
+        "n_critical": 0,
+        "n_warnings": 1,
+        "uses_recent_target_information": false
+      },
+      {
+        "tag": "H336_seed_42",
+        "status": "WARNING",
+        "n_critical": 0,
+        "n_warnings": 2,
+        "uses_recent_target_information": false
+      }
+    ],
+    "tft_task_failures": [],
+    "note": "FAIL: el TFT de esta partición no está validado y no debe usarse para conclusiones. WARNING: implementación verificada; revisar los hallazgos sustantivos. PASS: sin observaciones."
+  },
+  "phase_status": [
+    {
+      "phase": "P00_HARDWARE",
+      "status": "PASS",
+      "elapsed_seconds": 0.0283
+    },
+    {
+      "phase": "DATA_01_CSV_AUDIT",
+      "status": "PASS",
+      "elapsed_seconds": 0.1687
+    },
+    {
+      "phase": "DATA_02_CSV_TO_RAW_PARQUET_ZSTD",
+      "status": "PASS",
+      "elapsed_seconds": 3.4429
+    },
+    {
+      "phase": "DATA_03_STORAGE_BENCHMARK",
+      "status": "PASS",
+      "elapsed_seconds": 1.4111
+    },
+    {
+      "phase": "DATA_04_PREPROCESS_FEATURE_ENGINEERING",
+      "status": "PASS",
+      "elapsed_seconds": 6.7775
+    },
+    {
+      "phase": "DATA_05_WRITE_PROCESSED_PARQUET",
+      "status": "PASS",
+      "elapsed_seconds": 1.842
+    },
+    {
+      "phase": "DATA_04B_CLIMATE_INDICES",
+      "status": "PASS",
+      "elapsed_seconds": 3.5111
+    },
+    {
+      "phase": "DATA_06_TARGET_CLIMATOLOGY_PURGED_SPLIT",
+      "status": "PASS",
+      "elapsed_seconds": 6.073
+    },
+    {
+      "phase": "P06B_RESOURCE_CAPACITY_AUDIT",
+      "status": "PASS",
+      "elapsed_seconds": 0.0266
+    },
+    {
+      "phase": "P21_DATA_QUALITY_AUDIT",
+      "status": "PASS",
+      "elapsed_seconds": 0.515
+    },
+    {
+      "phase": "MODEL_07_BASELINES",
+      "status": "PASS",
+      "elapsed_seconds": 0.2422
+    },
+    {
+      "phase": "MODEL_07B_RIDGE_BASELINE",
+      "status": "PASS",
+      "elapsed_seconds": 0.4538
+    },
+    {
+      "phase": "MODEL_07C_CLIMATOLOGY_QUANTILES",
+      "status": "PASS",
+      "elapsed_seconds": 0.1908
+    },
+    {
+      "phase": "MODEL_08_TABULAR_MODELS_HPO_4_SEEDS",
+      "status": "PASS",
+      "elapsed_seconds": 76.8064
+    },
+    {
+      "phase": "MODEL_08B_LIGHTGBM_QUANTILE_4_SEEDS",
+      "status": "PASS",
+      "elapsed_seconds": 161.2059
+    },
+    {
+      "phase": "MODEL_08C_ABLATIONS",
+      "status": "PASS",
+      "elapsed_seconds": 79.8826
+    },
+    {
+      "phase": "MODEL_09A_LSTM_HPO",
+      "status": "PASS",
+      "elapsed_seconds": 58.0217
+    },
+    {
+      "phase": "MODEL_09_LSTM_SEED_42",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 11.012
+    },
+    {
+      "phase": "MODEL_09_LSTM_SEED_123",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 9.2374
+    },
+    {
+      "phase": "MODEL_09_LSTM_SEED_2025",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 22.4019
+    },
+    {
+      "phase": "MODEL_09_LSTM_SEED_3407",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 10.7091
+    },
+    {
+      "phase": "MODEL_10A_TFT_HPO",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 1122.7712
+    },
+    {
+      "phase": "MODEL_10_TFT_SEED_42",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 346.992
+    },
+    {
+      "phase": "MODEL_10_TFT_SEED_123",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 347.4157
+    },
+    {
+      "phase": "MODEL_10_TFT_SEED_2025",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 437.2586
+    },
+    {
+      "phase": "MODEL_10_TFT_SEED_3407",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 439.2114
+    },
+    {
+      "phase": "MODEL_10B_TFT_PROFILE_SENSITIVITY",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 1223.0303
+    },
+    {
+      "phase": "MODEL_10C_TFT_ENSEMBLE_HORIZON",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 1.1462
+    },
+    {
+      "phase": "MODEL_10D_TFT_SHORT_HORIZON_CHECK",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 1573.49
+    },
+    {
+      "phase": "MODEL_10E_TFT_SHORT_LEAD_STATISTICS",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 60.3904
+    }
+  ],
+  "created_utc": "2026-12-07T16:44:29.163595+00:00"
+}

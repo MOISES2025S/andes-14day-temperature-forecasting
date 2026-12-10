@@ -1,0 +1,234 @@
+{
+  "model": "TFT",
+  "pipeline_version": "v06.2",
+  "seed": 3407,
+  "selected_config_id": 0,
+  "params": {
+    "hidden_size": 16,
+    "hidden_continuous_size": 8,
+    "attention_head_size": 4,
+    "dropout": 0.1,
+    "learning_rate": 0.001
+  },
+  "loss": "QuantileLoss",
+  "quantiles": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "device": "gpu",
+  "gpu": "Tesla T4",
+  "precision": "32-true",
+  "tag": "seed_3407",
+  "fidelity": {
+    "max_epochs": 7,
+    "patience": 2,
+    "train_window_fraction": 0.25
+  },
+  "n_parameters": 35887,
+  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/models/TFT_seed_3407/TFT_seed_3407-epoch=01-val_loss=0.9042.ckpt",
+  "best_val_quantile_loss": 0.9042186737060547,
+  "fit_seconds": 365.7417018919996,
+  "epochs_ran": 4,
+  "global_step": 808,
+  "epochs": [
+    {
+      "tag": "seed_3407",
+      "epoch": 0,
+      "seconds": 91.14,
+      "train_loss": null,
+      "val_loss": 0.9148268699645996,
+      "ram_available_gb": 6.953
+    },
+    {
+      "tag": "seed_3407",
+      "epoch": 1,
+      "seconds": 91.68,
+      "train_loss": 0.9108214974403381,
+      "val_loss": 0.9042186737060547,
+      "ram_available_gb": 6.92
+    },
+    {
+      "tag": "seed_3407",
+      "epoch": 2,
+      "seconds": 91.3,
+      "train_loss": 0.86778324842453,
+      "val_loss": 0.9190686941146851,
+      "ram_available_gb": 6.912
+    },
+    {
+      "tag": "seed_3407",
+      "epoch": 3,
+      "seconds": 90.33,
+      "train_loss": 0.8570748567581177,
+      "val_loss": 0.9239434599876404,
+      "ram_available_gb": 6.911
+    }
+  ],
+  "throughput_probe": null,
+  "gpu_peak_memory_gb": 1.4501,
+  "reused_marker": false,
+  "reused_from_hpo_trial": false,
+  "alignment": {
+    "VALID": {
+      "n_origins": 8209,
+      "origin_min": 52584,
+      "origin_max": 60863,
+      "target_min": 52920,
+      "target_max": 61199,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8209,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 71,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 3.396199552696544e-07
+    },
+    "TEST": {
+      "n_origins": 8369,
+      "origin_min": 61368,
+      "origin_max": 69791,
+      "target_min": 61704,
+      "target_max": 70127,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8369,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 55,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 4.553682089181166e-07
+    }
+  },
+  "inference": {
+    "VALID": {
+      "batches": 33,
+      "batch_size": 256,
+      "seconds": 25.774,
+      "min_ram_available_gb": 7.121
+    },
+    "TEST": {
+      "batches": 33,
+      "batch_size": 256,
+      "seconds": 26.257,
+      "min_ram_available_gb": 7.124
+    }
+  },
+  "implementation_audit": {
+    "tag": "H336_seed_3407",
+    "split": "TEST",
+    "fold_test_year": 2025,
+    "seed": 3407,
+    "pipeline_version": "v06.2",
+    "created_utc": "2026-12-07T15:53:05.749463+00:00",
+    "horizon_hours": 336,
+    "hourly_grid_ok": true,
+    "hourly_grid_breaks": 0,
+    "loss_class": "QuantileLoss",
+    "loss_quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "loss_ok": true,
+    "train_groups": {
+      "HUAYAO": {
+        "mean": -0.0007600112776448203,
+        "std": 2.001354609915567,
+        "n": 52416
+      }
+    },
+    "normalizer_class": "GroupNormalizer",
+    "normalizer_per_group": [
+      {
+        "group": "HUAYAO",
+        "center": -0.0007600113749504089,
+        "scale": 2.002331256866455,
+        "train_mean": -0.0007600112776448203,
+        "train_std": 2.001354609915567,
+        "ok": true
+      }
+    ],
+    "output_transformer_class": "GroupNormalizer",
+    "output_transformer_matches_dataset": true,
+    "batches_used": 8,
+    "windows_used": 2048,
+    "decoder_alignment_max_abs_diff": 2.3521505454482394e-07,
+    "target_scale_max_rel_dev": 0.00048792362213134766,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3521505454482394e-07,
+    "encoder_roundtrip_max_abs_diff": 2.9802322387695312e-08,
+    "inverse_transform_probe_max_abs_diff": 6.705522537231445e-08,
+    "RMSE_lead1_base": 1.7868247665105408,
+    "RMSE_lead1_perm_target": 1.77914692976114,
+    "RMSE_lead1_perm_unknown": 1.7940992242232037,
+    "RMSE_lead3_base": 1.783866113637123,
+    "RMSE_lead3_perm_target": 1.7737764584097002,
+    "RMSE_lead3_perm_unknown": 1.787355479463341,
+    "RMSE_lead6_base": 1.7845155392350882,
+    "RMSE_lead6_perm_target": 1.775223526189547,
+    "RMSE_lead6_perm_unknown": 1.7863168977381996,
+    "RMSE_lead12_base": 1.7862482916822804,
+    "RMSE_lead12_perm_target": 1.7745924120827985,
+    "RMSE_lead12_perm_unknown": 1.7892040199487,
+    "RMSE_lead24_base": 1.7757142423765175,
+    "RMSE_lead24_perm_target": 1.7622142802749927,
+    "RMSE_lead24_perm_unknown": 1.7779668252433039,
+    "RMSE_lead168_base": 1.723141308670049,
+    "RMSE_lead168_perm_target": 1.7246017811758325,
+    "RMSE_lead168_perm_unknown": 1.7315888845036167,
+    "RMSE_lead336_base": 1.7150693057565578,
+    "RMSE_lead336_perm_target": 1.723507852718364,
+    "RMSE_lead336_perm_unknown": 1.7266951927336718,
+    "lead1_RMSE_ratio_perm_target_over_base": 0.9957030835405339,
+    "mean_abs_change_lead1_when_target_permuted": 0.060459696776149485,
+    "uses_recent_target_information": false,
+    "pred_median_lead1_sd": 0.17789829869528173,
+    "target_lead1_sd": 1.7794770321713307,
+    "critical_failures": [],
+    "warnings": [
+      "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
+    ],
+    "status": "WARNING",
+    "methodologically_validated": true
+  },
+  "encoder_hours": 168,
+  "horizon_hours": 336,
+  "batch_size": 64,
+  "eval_batch_size": 256,
+  "patience": 2,
+  "dataloader_workers": 1,
+  "deterministic_algorithms_strict": false,
+  "seed_controlled": true,
+  "known_reals": [
+    "month",
+    "hour",
+    "dayofyear",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "unknown_reals": [
+    "target",
+    "HR",
+    "RR",
+    "PP",
+    "FF",
+    "DD_sin",
+    "DD_cos",
+    "DPD",
+    "CLIM_ONI"
+  ],
+  "inference_method": "streaming forward; se conservan solo cuantiles del horizonte objetivo y agregados por horizonte"
+}

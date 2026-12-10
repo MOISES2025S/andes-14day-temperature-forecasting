@@ -1,0 +1,669 @@
+{
+  "project": "C17-ANDEAN",
+  "run_id": "C17_ANDEAN_V06_F2025_20261207_144609_401483",
+  "pipeline_version": "v06.2",
+  "experiment_status": "COMPLETE",
+  "design": {
+    "seeds": [
+      42,
+      123,
+      2025,
+      3407
+    ],
+    "n_seeds": 4,
+    "encoder_hours": 168,
+    "forecast_horizon_hours": 336,
+    "train_start": "2018-01-01 00:00:00",
+    "train_end": "2023-12-31 23:00:00",
+    "validation_end": "2024-12-31 23:00:00",
+    "test_end": "2025-12-31 23:00:00",
+    "fold_test_year": 2025,
+    "cv_test_years": [
+      2025,
+      2024,
+      2023
+    ],
+    "embargo_hours": 168,
+    "exclude_missing_targets": true,
+    "excluded_calendar_features": [
+      "day",
+      "dayofweek"
+    ],
+    "code_version": "v1.0.0",
+    "target": "TT anomaly at +336 hours",
+    "compute_profile": {
+      "fast_q1_profile": true,
+      "neural_train_window_fraction_per_epoch": 0.25,
+      "tft_hpo_max_epochs": 3,
+      "tft_hpo_window_fraction": 0.25,
+      "tft_patience": 2,
+      "sensitivity_analysis": true,
+      "rationale": "consecutive training windows share all but one hour; multi-fidelity screening (successive halving)"
+    },
+    "physical_predictors": {
+      "dew_point_depression": "DPD = T - Td, Td by Magnus (a=17.625, b=243.04 C); lags 1-168 h and rolling means",
+      "climate_indices": {
+        "enabled": true,
+        "sources": {
+          "ONI": {
+            "url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+            "file": "/content/drive/MyDrive/C-17-ANDEAN/data/climate_indices/oni.ascii.txt",
+            "status": "cache",
+            "sha256": "118c563331335c8649cdc2677e6be7ae89d1259d901345fcddbc2857af280f7f",
+            "coverage": [
+              "1950-01-01",
+              "2026-09-01"
+            ],
+            "availability_rule": "season centred on month m-2 for an origin in month m (ends at m-1)",
+            "rows_missing_before_fill": 0,
+            "train_median_fill": -0.31
+          },
+          "RMM": {
+            "url": "http://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt",
+            "error": "ValueError('INSUFFICIENT_COVERAGE: RMM termina en 2024-02-24, se requiere hasta 2025-12-30 (fin de TEST). Se excluye para no usar valores congelados por relleno hacia adelante.')",
+            "status": "INSUFFICIENT_COVERAGE"
+          }
+        },
+        "features": [
+          "CLIM_ONI"
+        ],
+        "train_summary": {
+          "CLIM_ONI": {
+            "count": 52584.0,
+            "mean": -0.078,
+            "std": 0.7323,
+            "min": -1.11,
+            "25%": -0.74,
+            "50%": -0.31,
+            "75%": 0.59,
+            "max": 1.74
+          }
+        },
+        "processed_parquet_sha256": "cd8bb1bec8a09f3a6679913c7911526d021dfae75233fe1a3d3c61e34e9848ab"
+      }
+    },
+    "ablations": [
+      "no_DPD",
+      "no_climate",
+      "raw_target"
+    ],
+    "split_policy": "purged by origin and target timestamp",
+    "models": [
+      "Ridge",
+      "XGBoost",
+      "LightGBM",
+      "CatBoost",
+      "LightGBM_Q",
+      "LSTM",
+      "TFT"
+    ],
+    "baselines": [
+      "Persistence",
+      "Climatology",
+      "ClimatologyQ",
+      "Ridge"
+    ],
+    "probabilistic": {
+      "quantiles": [
+        0.05,
+        0.1,
+        0.25,
+        0.5,
+        0.75,
+        0.9,
+        0.95
+      ],
+      "models": [
+        "TFT (QuantileLoss)",
+        "LightGBM_Q (one model per quantile)",
+        "ClimatologyQ (TRAIN month-hour quantiles)"
+      ],
+      "metrics": [
+        "pinball",
+        "WIS (2/K sum of pinball)",
+        "WISS vs ClimatologyQ",
+        "PICP/MPIW/interval score 50-80-90%",
+        "quantile reliability"
+      ],
+      "quantile_crossing": "monotone rearrangement (sorting) applied to all quantile forecasts"
+    },
+    "hyperparameter_selection": {
+      "protocol": "equal budget per family: predefined configurations (config 0 = v01 default)",
+      "trials_per_family": 4,
+      "seed": 42,
+      "criterion": "minimum VALID RMSE of the +336 h anomaly (TFT: median)",
+      "test_used": false,
+      "selected": {
+        "Ridge": {
+          "config_id": 0,
+          "params": {
+            "alpha": 1.0
+          },
+          "rule": "min_valid_RMSE_anomaly"
+        },
+        "XGBoost": {
+          "config_id": 3,
+          "params": {
+            "max_depth": 3,
+            "learning_rate": 0.05,
+            "subsample": 0.7,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 1.0,
+            "min_child_weight": 20
+          },
+          "rule": "min_valid_RMSE_anomaly"
+        },
+        "LightGBM": {
+          "config_id": 2,
+          "params": {
+            "num_leaves": 63,
+            "learning_rate": 0.02,
+            "subsample": 0.85,
+            "colsample_bytree": 0.7,
+            "reg_lambda": 10.0,
+            "min_child_samples": 100
+          },
+          "rule": "min_valid_RMSE_anomaly"
+        },
+        "CatBoost": {
+          "config_id": 0,
+          "params": {
+            "depth": 7,
+            "learning_rate": 0.035,
+            "l2_leaf_reg": 3.0
+          },
+          "rule": "min_valid_RMSE_anomaly"
+        },
+        "LSTM": {
+          "config_id": 0,
+          "params": {
+            "hidden": 48,
+            "dropout": 0.15,
+            "lr": 0.001,
+            "weight_decay": 1e-05
+          },
+          "rule": "min_valid_RMSE_anomaly"
+        },
+        "TFT": {
+          "config_id": 0,
+          "params": {
+            "hidden_size": 16,
+            "hidden_continuous_size": 8,
+            "attention_head_size": 4,
+            "dropout": 0.1,
+            "learning_rate": 0.001
+          },
+          "rule": "min_valid_RMSE_anomaly"
+        }
+      },
+      "tft_hpo_seed_replicate_reused": true
+    },
+    "statistical_inference": {
+      "ensemble": "mean across seeds (point); quantile averaging across seeds (probabilistic)",
+      "bootstrap": "circular moving-block bootstrap, block=336 h, B=2000, seed=2026",
+      "dm_test": "Diebold–Mariano, Newey–West Bartlett HAC lag=335, Harvey–Leybourne–Newbold correction, Student-t(n−1)",
+      "multiple_testing": "Holm–Bonferroni within split and loss family",
+      "alpha": 0.05
+    },
+    "training_configuration": {
+      "tabular_estimators_cap": 1000,
+      "tabular_early_stopping_rounds": 50,
+      "lstm_epochs_max": 10,
+      "lstm_patience": 3,
+      "lstm_batch_size": 128,
+      "tft_epochs_max": 7,
+      "tft_patience": 2,
+      "tft_batch_size": 64,
+      "tft_eval_batch_size": 256,
+      "tft_loss": "QuantileLoss",
+      "tft_inference": "streaming forward pass (no TemporalFusionTransformer.predict accumulation)",
+      "lightgbm_gpu_requested": true,
+      "lightgbm_gpu_backend_note": "device_type='gpu' uses the OpenCL GPU backend in LightGBM; it is not the CUDA backend.",
+      "require_gpu": true
+    },
+    "features": [
+      "month",
+      "hour",
+      "TT",
+      "HR",
+      "RR",
+      "PP",
+      "FF",
+      "dayofyear",
+      "TT_missing",
+      "HR_missing",
+      "RR_missing",
+      "PP_missing",
+      "FF_missing",
+      "DD_missing",
+      "hour_sin",
+      "hour_cos",
+      "month_sin",
+      "month_cos",
+      "doy_sin",
+      "doy_cos",
+      "DD_sin",
+      "DD_cos",
+      "Td",
+      "DPD",
+      "TT_lag_1",
+      "HR_lag_1",
+      "PP_lag_1",
+      "DPD_lag_1",
+      "TT_lag_3",
+      "HR_lag_3",
+      "PP_lag_3",
+      "DPD_lag_3",
+      "TT_lag_6",
+      "HR_lag_6",
+      "PP_lag_6",
+      "DPD_lag_6",
+      "TT_lag_12",
+      "HR_lag_12",
+      "PP_lag_12",
+      "DPD_lag_12",
+      "TT_lag_24",
+      "HR_lag_24",
+      "PP_lag_24",
+      "DPD_lag_24",
+      "TT_lag_48",
+      "HR_lag_48",
+      "PP_lag_48",
+      "DPD_lag_48",
+      "TT_lag_72",
+      "HR_lag_72",
+      "PP_lag_72",
+      "DPD_lag_72",
+      "TT_lag_168",
+      "HR_lag_168",
+      "PP_lag_168",
+      "DPD_lag_168",
+      "TT_roll_mean_6",
+      "TT_roll_std_6",
+      "HR_roll_mean_6",
+      "DPD_roll_mean_6",
+      "TT_roll_mean_12",
+      "TT_roll_std_12",
+      "HR_roll_mean_12",
+      "DPD_roll_mean_12",
+      "TT_roll_mean_24",
+      "TT_roll_std_24",
+      "HR_roll_mean_24",
+      "DPD_roll_mean_24",
+      "TT_roll_mean_72",
+      "TT_roll_std_72",
+      "HR_roll_mean_72",
+      "DPD_roll_mean_72",
+      "TT_roll_mean_168",
+      "TT_roll_std_168",
+      "HR_roll_mean_168",
+      "DPD_roll_mean_168",
+      "CLIM_ONI",
+      "TT_climatology",
+      "TT_anomaly"
+    ],
+    "temporal_splits": [
+      {
+        "split": "TRAIN",
+        "n": 51506,
+        "origin_start": "2018-01-01 00:00:00",
+        "origin_end": "2023-12-10 23:00:00",
+        "target_start": "2018-01-15 00:00:00",
+        "target_end": "2023-12-24 23:00:00",
+        "n_excluded_missing_target": 574,
+        "fold_test_year": 2025,
+        "embargo_hours": 168
+      },
+      {
+        "split": "VALID",
+        "n": 8209,
+        "origin_start": "2024-01-01 00:00:00",
+        "origin_end": "2024-12-10 23:00:00",
+        "target_start": "2024-01-15 00:00:00",
+        "target_end": "2024-12-24 23:00:00",
+        "n_excluded_missing_target": 71,
+        "fold_test_year": 2025,
+        "embargo_hours": 168
+      },
+      {
+        "split": "TEST",
+        "n": 8369,
+        "origin_start": "2025-01-01 00:00:00",
+        "origin_end": "2025-12-17 23:00:00",
+        "target_start": "2025-01-15 00:00:00",
+        "target_end": "2025-12-31 23:00:00",
+        "n_excluded_missing_target": 55,
+        "fold_test_year": 2025,
+        "embargo_hours": 168
+      }
+    ]
+  },
+  "preprocessing": {
+    "missing_value_policy": "causal forward-fill limit=3, then TRAIN-only seasonal median and TRAIN global median fallback",
+    "wind_direction_encoding": "DD represented by sine/cosine components; raw DD excluded from model features",
+    "lag_hours": [
+      1,
+      3,
+      6,
+      12,
+      24,
+      48,
+      72,
+      168
+    ],
+    "rolling_windows_hours": [
+      6,
+      12,
+      24,
+      72,
+      168
+    ],
+    "imputer": "SimpleImputer(strategy=median), fitted on TRAIN only",
+    "lstm_scaler": "StandardScaler, fitted on TRAIN only",
+    "ridge_scaler": "StandardScaler, fitted on TRAIN only"
+  },
+  "source": {
+    "csv_path": "/content/drive/MyDrive/C-17-ANDEAN/data/IGP_EstacionEMA_data_2018_2025.csv",
+    "csv_sha256": "16eac745a96277b467300e461a7be5fd57df07228ed9d0c798d14d4d2222f410",
+    "raw_parquet_path": "/content/drive/MyDrive/C-17-ANDEAN/data/IGP_EstacionEMA_data_2018_2025_raw_zstd.parquet",
+    "raw_parquet_sha256": "037851a50f0917a086d2ce0cc01acc3fb55fca286d24099f585d18c6546c10c3",
+    "processed_parquet_path": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/data/dataset_huayao_preprocessed_zstd.parquet",
+    "processed_parquet_sha256": "cd8bb1bec8a09f3a6679913c7911526d021dfae75233fe1a3d3c61e34e9848ab",
+    "raw_shape": [
+      70128,
+      12
+    ],
+    "processed_shape": [
+      70128,
+      87
+    ]
+  },
+  "storage": {
+    "format": "Parquet",
+    "compression": "ZSTD",
+    "selected_zstd_level": 6,
+    "selection_rule": "benchmark-based: fastest median write+read among levels within 2% of minimum size"
+  },
+  "environment": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "software_versions": {
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "pyarrow": "23.0.1",
+      "scikit-learn": "1.6.1",
+      "scipy": "1.16.3",
+      "xgboost": "3.4.1",
+      "lightgbm": "4.6.0",
+      "catboost": "1.2.10",
+      "torch": "2.14.1+cu130",
+      "lightning": "2.6.6",
+      "pytorch-lightning": "2.6.6",
+      "pytorch-forecasting": "1.8.0",
+      "torchmetrics": "1.9.0",
+      "matplotlib": "3.10.0",
+      "python-docx": "1.2.0",
+      "openpyxl": "3.1.5"
+    },
+    "cuda_available": true,
+    "cuda_runtime": "13.0",
+    "gpu_name": "Tesla T4",
+    "gpu_memory_gb": 14.563
+  },
+  "preflight_validation": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/reports/preflight_validation_report.json",
+  "preflight_validation_sha256": "15144dae6da24e9e48ecb0e5b1d35d8286b891ad947440d0e70f6eab077da8b0",
+  "python_hash_seed_note": "PYTHONHASHSEED cannot be changed for the current Python interpreter after startup; this notebook does not claim runtime control over Python hash randomization.",
+  "tft_reproducibility_note": "Seeds are fixed, but strict deterministic CUDA algorithms are disabled for TFT because upsample_linear1d_backward_cuda has no deterministic implementation in the validated runtime. Exact bitwise reproducibility is not claimed.",
+  "phase_status": [
+    {
+      "phase": "P00_HARDWARE",
+      "status": "PASS",
+      "elapsed_seconds": 0.0283
+    },
+    {
+      "phase": "DATA_01_CSV_AUDIT",
+      "status": "PASS",
+      "elapsed_seconds": 0.1687
+    },
+    {
+      "phase": "DATA_02_CSV_TO_RAW_PARQUET_ZSTD",
+      "status": "PASS",
+      "elapsed_seconds": 3.4429
+    },
+    {
+      "phase": "DATA_03_STORAGE_BENCHMARK",
+      "status": "PASS",
+      "elapsed_seconds": 1.4111
+    },
+    {
+      "phase": "DATA_04_PREPROCESS_FEATURE_ENGINEERING",
+      "status": "PASS",
+      "elapsed_seconds": 6.7775
+    },
+    {
+      "phase": "DATA_05_WRITE_PROCESSED_PARQUET",
+      "status": "PASS",
+      "elapsed_seconds": 1.842
+    },
+    {
+      "phase": "DATA_04B_CLIMATE_INDICES",
+      "status": "PASS",
+      "elapsed_seconds": 3.5111
+    },
+    {
+      "phase": "DATA_06_TARGET_CLIMATOLOGY_PURGED_SPLIT",
+      "status": "PASS",
+      "elapsed_seconds": 6.073
+    },
+    {
+      "phase": "P06B_RESOURCE_CAPACITY_AUDIT",
+      "status": "PASS",
+      "elapsed_seconds": 0.0266
+    },
+    {
+      "phase": "P21_DATA_QUALITY_AUDIT",
+      "status": "PASS",
+      "elapsed_seconds": 0.515
+    },
+    {
+      "phase": "MODEL_07_BASELINES",
+      "status": "PASS",
+      "elapsed_seconds": 0.2422
+    },
+    {
+      "phase": "MODEL_07B_RIDGE_BASELINE",
+      "status": "PASS",
+      "elapsed_seconds": 0.4538
+    },
+    {
+      "phase": "MODEL_07C_CLIMATOLOGY_QUANTILES",
+      "status": "PASS",
+      "elapsed_seconds": 0.1908
+    },
+    {
+      "phase": "MODEL_08_TABULAR_MODELS_HPO_4_SEEDS",
+      "status": "PASS",
+      "elapsed_seconds": 76.8064
+    },
+    {
+      "phase": "MODEL_08B_LIGHTGBM_QUANTILE_4_SEEDS",
+      "status": "PASS",
+      "elapsed_seconds": 161.2059
+    },
+    {
+      "phase": "MODEL_08C_ABLATIONS",
+      "status": "PASS",
+      "elapsed_seconds": 79.8826
+    },
+    {
+      "phase": "MODEL_09A_LSTM_HPO",
+      "status": "PASS",
+      "elapsed_seconds": 58.0217
+    },
+    {
+      "phase": "MODEL_09_LSTM_SEED_42",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 11.012
+    },
+    {
+      "phase": "MODEL_09_LSTM_SEED_123",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 9.2374
+    },
+    {
+      "phase": "MODEL_09_LSTM_SEED_2025",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 22.4019
+    },
+    {
+      "phase": "MODEL_09_LSTM_SEED_3407",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 10.7091
+    },
+    {
+      "phase": "MODEL_10A_TFT_HPO",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 1122.7712
+    },
+    {
+      "phase": "MODEL_10_TFT_SEED_42",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 346.992
+    },
+    {
+      "phase": "MODEL_10_TFT_SEED_123",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 347.4157
+    },
+    {
+      "phase": "MODEL_10_TFT_SEED_2025",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 437.2586
+    },
+    {
+      "phase": "MODEL_10_TFT_SEED_3407",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 439.2114
+    },
+    {
+      "phase": "MODEL_10B_TFT_PROFILE_SENSITIVITY",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 1223.0303
+    },
+    {
+      "phase": "MODEL_10C_TFT_ENSEMBLE_HORIZON",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 1.1462
+    },
+    {
+      "phase": "MODEL_10D_TFT_SHORT_HORIZON_CHECK",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 1573.49
+    },
+    {
+      "phase": "MODEL_10E_TFT_SHORT_LEAD_STATISTICS",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 60.3904
+    },
+    {
+      "phase": "REPORT_11_REPORTING_AND_AUDIT",
+      "status": "PASS",
+      "elapsed_seconds": 4.1179
+    },
+    {
+      "phase": "P22_STATISTICAL_ANALYSIS",
+      "status": "PASS",
+      "elapsed_seconds": 11.8606
+    },
+    {
+      "phase": "P22B_ABLATION_AND_SENSITIVITY",
+      "status": "PASS",
+      "elapsed_seconds": 2.7187
+    },
+    {
+      "phase": "P22C_FROST_VERIFICATION",
+      "status": "PASS",
+      "elapsed_seconds": 9.5682
+    },
+    {
+      "phase": "P22D_PERMUTATION_IMPORTANCE",
+      "status": "PASS",
+      "elapsed_seconds": 92.8995
+    },
+    {
+      "phase": "P23_SCIENTIFIC_FIGURES",
+      "status": "PASS",
+      "elapsed_seconds": 70.4994
+    },
+    {
+      "phase": "P24_EDITORIAL_PACKAGE_C15_EQUIVALENT",
+      "status": "PASS",
+      "elapsed_seconds": 16.4819
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/reports/preflight_validation_report.json",
+      "description": "Evidencia técnica de prevalidación P00-P05",
+      "size_bytes": 8923,
+      "sha256": "15144dae6da24e9e48ecb0e5b1d35d8286b891ad947440d0e70f6eab077da8b0",
+      "registered_at": "2026-12-07T14:46:22.902551+00:00"
+    },
+    {
+      "path": "/content/drive/MyDrive/C-17-ANDEAN/data/IGP_EstacionEMA_data_2018_2025.csv",
+      "description": "CSV original de observaciones IGP",
+      "size_bytes": 5259481,
+      "sha256": "16eac745a96277b467300e461a7be5fd57df07228ed9d0c798d14d4d2222f410",
+      "registered_at": "2026-12-07T14:46:27.958463+00:00"
+    },
+    {
+      "path": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/reports/csv_audit.json",
+      "description": "Auditoría del CSV y SHA-256",
+      "size_bytes": 916,
+      "sha256": "fa5882da04399447a30d6ba4702939589ec94cef76c464916f20a982f50e7ff9",
+      "registered_at": "2026-12-07T14:46:27.960901+00:00"
+    },
+    {
+      "path": "/content/drive/MyDrive/C-17-ANDEAN/data/IGP_EstacionEMA_data_2018_2025_raw_zstd.parquet",
+      "description": "Parquet original IGP con ZSTD y nivel seleccionado empíricamente",
+      "size_bytes": 1583466,
+      "sha256": "037851a50f0917a086d2ce0cc01acc3fb55fca286d24099f585d18c6546c10c3",
+      "registered_at": "2026-12-07T14:46:35.207659+00:00"
+    },
+    {
+      "path": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/data/dataset_huayao_preprocessed_zstd.parquet",
+      "description": "Dataset preprocesado con índices climáticos",
+      "size_bytes": 29104163,
+      "sha256": "cd8bb1bec8a09f3a6679913c7911526d021dfae75233fe1a3d3c61e34e9848ab",
+      "registered_at": "2026-12-07T14:47:07.258151+00:00"
+    },
+    {
+      "path": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/data/dataset_huayao_preprocessed_zstd.meta.json",
+      "description": "Metadatos del dataset preprocesado",
+      "size_bytes": 3672,
+      "sha256": "33b387005d6575b668987374feaba88b94c068b86c9ee3fecd218c90396baa14",
+      "registered_at": "2026-12-07T14:47:07.260711+00:00"
+    },
+    {
+      "path": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/reports/resource_capacity_audit.json",
+      "description": "Auditoría de capacidad del dataset real y memoria disponible",
+      "size_bytes": 749,
+      "sha256": "f13ec9e5c939c96f9a65ced1c24ec190bb999f45d095996c5166c18e3b3da439",
+      "registered_at": "2026-12-07T14:49:19.086277+00:00"
+    }
+  ],
+  "created_at_utc": "2026-12-07T16:49:45.690462+00:00"
+}

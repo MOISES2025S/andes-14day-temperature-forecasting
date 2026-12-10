@@ -1,0 +1,67 @@
+{
+  "fold_test_year": 2025,
+  "pipeline_version": "v06.2",
+  "overall_status": "WARNING",
+  "methodologically_validated": true,
+  "n_audits": 8,
+  "audits": [
+    {
+      "tag": "H24_short_check_seed_123",
+      "status": "PASS",
+      "n_critical": 0,
+      "n_warnings": 0,
+      "uses_recent_target_information": true
+    },
+    {
+      "tag": "H24_short_check_seed_2025",
+      "status": "PASS",
+      "n_critical": 0,
+      "n_warnings": 0,
+      "uses_recent_target_information": true
+    },
+    {
+      "tag": "H24_short_check_seed_3407",
+      "status": "PASS",
+      "n_critical": 0,
+      "n_warnings": 0,
+      "uses_recent_target_information": true
+    },
+    {
+      "tag": "H24_short_check_seed_42",
+      "status": "PASS",
+      "n_critical": 0,
+      "n_warnings": 0,
+      "uses_recent_target_information": true
+    },
+    {
+      "tag": "H336_seed_123",
+      "status": "WARNING",
+      "n_critical": 0,
+      "n_warnings": 1,
+      "uses_recent_target_information": false
+    },
+    {
+      "tag": "H336_seed_2025",
+      "status": "WARNING",
+      "n_critical": 0,
+      "n_warnings": 1,
+      "uses_recent_target_information": false
+    },
+    {
+      "tag": "H336_seed_3407",
+      "status": "WARNING",
+      "n_critical": 0,
+      "n_warnings": 1,
+      "uses_recent_target_information": false
+    },
+    {
+      "tag": "H336_seed_42",
+      "status": "WARNING",
+      "n_critical": 0,
+      "n_warnings": 2,
+      "uses_recent_target_information": false
+    }
+  ],
+  "tft_task_failures": [],
+  "note": "FAIL: el TFT de esta partición no está validado y no debe usarse para conclusiones. WARNING: implementación verificada; revisar los hallazgos sustantivos. PASS: sin observaciones."
+}
