@@ -1,0 +1,39 @@
+{
+  "title": "C17-ANDEAN: code and results for Extended-Range (14-Day) Forecasting of Hourly Air-Temperature Anomalies at a Central Peruvian Andes Station: Machine Learning and Deep Learning Benchmarked Against Climatology",
+  "upload_type": "software",
+  "version": "v1.0.0",
+  "license": "MIT",
+  "access_right": "open",
+  "description": "Code, configurations, exact dependencies and result tables of the C17-ANDEAN study: 336-h (14-day) forecasts of hourly air-temperature anomalies at the IGP Huayao station (central Peruvian Andes) with Ridge, XGBoost, LightGBM, CatBoost, quantile LightGBM, LSTM and TFT, evaluated by rolling-origin backtesting over the test years 2023, 2024, 2025 with purged and embargoed splits.",
+  "creators": [
+    {
+      "name": "Evangelista Gamarra, Moisés",
+      "affiliation": "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Lima, Peru"
+    },
+    {
+      "name": "Laos Laura, Xavier Antonio",
+      "affiliation": "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Lima, Peru"
+    },
+    {
+      "name": "Chura Revilla, Daniel Antony",
+      "affiliation": "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Lima, Peru"
+    }
+  ],
+  "keywords": [
+    "air temperature",
+    "extended-range forecasting",
+    "machine learning",
+    "deep learning",
+    "Temporal Fusion Transformer",
+    "Central Andes",
+    "frost",
+    "reproducibility"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://www.datosabiertos.gob.pe/dataset/estaci%C3%B3n-meteorol%C3%B3gica-autom%C3%A1tica-para-variables-atmosf%C3%A9ricas-de-lamar-jun%C3%ADn-per%C3%BA-instituto",
+      "relation": "isDerivedFrom",
+      "resource_type": "dataset"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "C17-ANDEAN: leakage-controlled benchmark of machine and deep learning for 14-day hourly air-temperature anomaly forecasting (Huayao, central Peruvian Andes)"
+version: "v1.0.0"
+date-released: "2026-12-07"
+license: "MIT"
+type: software
+authors:
+  - family-names: "Evangelista Gamarra"
+    given-names: "Moisés"
+    affiliation: "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Lima, Peru"
+    email: "mevangelistag@senati.pe"
+  - family-names: "Laos Laura"
+    given-names: "Xavier Antonio"
+    affiliation: "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Lima, Peru"
+  - family-names: "Chura Revilla"
+    given-names: "Daniel Antony"
+    affiliation: "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Lima, Peru"
+keywords:
+  - "air temperature forecasting"
+  - "extended-range forecasting"
+  - "Temporal Fusion Transformer"
+  - "gradient boosting"
+  - "Central Andes"
+  - "frost"
+  - "reproducibility"
