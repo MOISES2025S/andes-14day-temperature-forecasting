@@ -1,0 +1,83 @@
+{
+  "tag": "H336_seed_123",
+  "split": "TEST",
+  "fold_test_year": 2024,
+  "seed": 123,
+  "pipeline_version": "v06.2",
+  "created_utc": "2026-12-07T17:28:01.007003+00:00",
+  "horizon_hours": 336,
+  "hourly_grid_ok": true,
+  "hourly_grid_breaks": 0,
+  "loss_class": "QuantileLoss",
+  "loss_quantiles": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "loss_ok": true,
+  "train_groups": {
+    "HUAYAO": {
+      "mean": 0.003999580229891123,
+      "std": 1.9985497824975327,
+      "n": 43656
+    }
+  },
+  "normalizer_class": "GroupNormalizer",
+  "normalizer_per_group": [
+    {
+      "group": "HUAYAO",
+      "center": 0.003999580163508654,
+      "scale": 1.9995263814926147,
+      "train_mean": 0.003999580229891123,
+      "train_std": 1.9985497824975327,
+      "ok": true
+    }
+  ],
+  "output_transformer_class": "GroupNormalizer",
+  "output_transformer_matches_dataset": true,
+  "batches_used": 8,
+  "windows_used": 2048,
+  "decoder_alignment_max_abs_diff": 2.3579849717236812e-07,
+  "target_scale_max_rel_dev": 0.0004886388778686523,
+  "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3579849717236812e-07,
+  "encoder_roundtrip_max_abs_diff": 5.960464477539063e-08,
+  "inverse_transform_probe_max_abs_diff": 1.0849907994270325e-07,
+  "RMSE_lead1_base": 1.8087984894700757,
+  "RMSE_lead1_perm_target": 1.8134683680515302,
+  "RMSE_lead1_perm_unknown": 1.8150365922841294,
+  "RMSE_lead3_base": 1.8017558812249959,
+  "RMSE_lead3_perm_target": 1.8028955651026595,
+  "RMSE_lead3_perm_unknown": 1.8033987288629385,
+  "RMSE_lead6_base": 1.7890760372510244,
+  "RMSE_lead6_perm_target": 1.7889065559740025,
+  "RMSE_lead6_perm_unknown": 1.789127917294555,
+  "RMSE_lead12_base": 1.7864870064494496,
+  "RMSE_lead12_perm_target": 1.786310842560715,
+  "RMSE_lead12_perm_unknown": 1.7864879453812057,
+  "RMSE_lead24_base": 1.7834534634474393,
+  "RMSE_lead24_perm_target": 1.7831633606113675,
+  "RMSE_lead24_perm_unknown": 1.7833640081861224,
+  "RMSE_lead168_base": 1.7881655969067536,
+  "RMSE_lead168_perm_target": 1.7880712107017198,
+  "RMSE_lead168_perm_unknown": 1.7882430790682697,
+  "RMSE_lead336_base": 1.8000477702426012,
+  "RMSE_lead336_perm_target": 1.8001355966013615,
+  "RMSE_lead336_perm_unknown": 1.8003446247064019,
+  "lead1_RMSE_ratio_perm_target_over_base": 1.002581757232019,
+  "mean_abs_change_lead1_when_target_permuted": 0.010552762686756978,
+  "uses_recent_target_information": false,
+  "pred_median_lead1_sd": 0.0747174306160325,
+  "target_lead1_sd": 1.6106905919839003,
+  "critical_failures": [],
+  "warnings": [
+    "Escala de salida atípica a 1 h: DE pred 0.075 vs DE obs 1.611.",
+    "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
+  ],
+  "status": "WARNING",
+  "methodologically_validated": true,
+  "corr_lead1_median_vs_origin_anomaly_full_split": 0.21018902795187214
+}

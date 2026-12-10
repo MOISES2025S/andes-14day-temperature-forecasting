@@ -1,0 +1,11 @@
+experiment,lead_hours,seeds_TFT_significantly_better,seeds
+TFT_24h,1,0,4
+TFT_24h,3,4,4
+TFT_24h,6,4,4
+TFT_24h,12,4,4
+TFT_24h,24,4,4
+TFT_336h,1,0,4
+TFT_336h,3,0,4
+TFT_336h,6,0,4
+TFT_336h,12,4,4
+TFT_336h,24,0,4

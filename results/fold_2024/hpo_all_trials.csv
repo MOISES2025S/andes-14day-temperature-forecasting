@@ -1,0 +1,25 @@
+family,config_id,seed,params,valid_RMSE_anomaly,fit_seconds,selection_split,test_used,backend,best_iteration,best_epoch,best_epoch_val_quantile_loss,epochs_ran,valid_WIS,valid_PICP_80
+Ridge,0,42,"{""alpha"": 1.0}",2.0108436605559152,0.22217871099928743,VALID,False,,,,,,,
+Ridge,1,42,"{""alpha"": 10.0}",2.0108968127489173,0.021246663000056287,VALID,False,,,,,,,
+Ridge,2,42,"{""alpha"": 100.0}",2.011387112835313,0.020212004999848432,VALID,False,,,,,,,
+Ridge,3,42,"{""alpha"": 1000.0}",2.0134139754656206,0.02012735099924612,VALID,False,,,,,,,
+XGBoost,0,42,"{""colsample_bytree"": 0.85, ""learning_rate"": 0.035, ""max_depth"": 6, ""min_child_weight"": 1, ""reg_lambda"": 2.0, ""subsample"": 0.85}",2.0422571350043066,1.1287826419993507,VALID,False,CUDA,7.0,,,,,
+XGBoost,1,42,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.035, ""max_depth"": 4, ""min_child_weight"": 5, ""reg_lambda"": 5.0, ""subsample"": 0.8}",2.030193898721606,0.9581286110005749,VALID,False,CUDA,52.0,,,,,
+XGBoost,2,42,"{""colsample_bytree"": 0.7, ""learning_rate"": 0.02, ""max_depth"": 8, ""min_child_weight"": 10, ""reg_lambda"": 10.0, ""subsample"": 0.85}",2.042111813553863,1.0371778520002408,VALID,False,CUDA,1.0,,,,,
+XGBoost,3,42,"{""colsample_bytree"": 0.7, ""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_weight"": 20, ""reg_lambda"": 1.0, ""subsample"": 0.7}",2.0211245556918422,0.9342742909993831,VALID,False,CUDA,88.0,,,,,
+LightGBM,0,42,"{""colsample_bytree"": 0.85, ""learning_rate"": 0.035, ""min_child_samples"": 20, ""num_leaves"": 31, ""reg_lambda"": 2.0, ""subsample"": 0.85}",2.0320139931170074,1.8414187489997857,VALID,False,GPU_OPENCL,39.0,,,,,
+LightGBM,1,42,"{""colsample_bytree"": 0.8, ""learning_rate"": 0.035, ""min_child_samples"": 50, ""num_leaves"": 15, ""reg_lambda"": 5.0, ""subsample"": 0.8}",2.0334174185456164,1.8077310560001933,VALID,False,GPU_OPENCL,38.0,,,,,
+LightGBM,2,42,"{""colsample_bytree"": 0.7, ""learning_rate"": 0.02, ""min_child_samples"": 100, ""num_leaves"": 63, ""reg_lambda"": 10.0, ""subsample"": 0.85}",2.0409295068123345,4.109295845999441,VALID,False,GPU_OPENCL,11.0,,,,,
+LightGBM,3,42,"{""colsample_bytree"": 0.7, ""learning_rate"": 0.05, ""min_child_samples"": 200, ""num_leaves"": 7, ""reg_lambda"": 1.0, ""subsample"": 0.7}",2.024969524345635,1.2046177940010239,VALID,False,GPU_OPENCL,58.0,,,,,
+CatBoost,0,42,"{""depth"": 7, ""l2_leaf_reg"": 3.0, ""learning_rate"": 0.035}",2.0095759270742737,4.849238790000527,VALID,False,GPU,117.0,,,,,
+CatBoost,1,42,"{""depth"": 4, ""l2_leaf_reg"": 10.0, ""learning_rate"": 0.05}",1.9966924643847292,5.116830920000211,VALID,False,GPU,127.0,,,,,
+CatBoost,2,42,"{""depth"": 6, ""l2_leaf_reg"": 5.0, ""learning_rate"": 0.03}",2.000207706985703,7.320446950001497,VALID,False,GPU,115.0,,,,,
+CatBoost,3,42,"{""depth"": 8, ""l2_leaf_reg"": 1.0, ""learning_rate"": 0.02}",2.0171990680532748,12.3332248480001,VALID,False,GPU,208.0,,,,,
+LSTM,0,42,"{""dropout"": 0.15, ""hidden"": 48, ""lr"": 0.001, ""weight_decay"": 1e-05}",2.017586069561013,9.24228898599904,VALID,False,,,3.0,,,,
+LSTM,1,42,"{""dropout"": 0.3, ""hidden"": 32, ""lr"": 0.0003, ""weight_decay"": 0.001}",1.9954813235600162,14.916647676000139,VALID,False,,,9.0,,,,
+LSTM,2,42,"{""dropout"": 0.3, ""hidden"": 64, ""lr"": 0.0003, ""weight_decay"": 0.0001}",2.002720639301977,14.065877480999916,VALID,False,,,6.0,,,,
+LSTM,3,42,"{""dropout"": 0.2, ""hidden"": 32, ""lr"": 0.0001, ""weight_decay"": 0.001}",2.0268953048326908,15.61990503999914,VALID,False,,,10.0,,,,
+TFT,0,42,"{""attention_head_size"": 4, ""dropout"": 0.1, ""hidden_continuous_size"": 8, ""hidden_size"": 16, ""learning_rate"": 0.001}",1.9983374732197732,246.53315581600145,VALID,False,,,,0.8974508047103882,3.0,0.8995959475793908,0.7684848484848484
+TFT,1,42,"{""attention_head_size"": 4, ""dropout"": 0.3, ""hidden_continuous_size"": 8, ""hidden_size"": 16, ""learning_rate"": 0.0003}",2.0036574265366123,240.6091706040006,VALID,False,,,,0.9039578437805176,3.0,0.901351238472677,0.7718787878787878
+TFT,2,42,"{""attention_head_size"": 4, ""dropout"": 0.2, ""hidden_continuous_size"": 16, ""hidden_size"": 32, ""learning_rate"": 0.0003}",2.0045599300808847,289.26383119800084,VALID,False,,,,0.9057166576385498,3.0,0.904052579195504,0.7826666666666666
+TFT,3,42,"{""attention_head_size"": 2, ""dropout"": 0.2, ""hidden_continuous_size"": 8, ""hidden_size"": 8, ""learning_rate"": 0.001}",2.014607205444368,113.07822889199997,VALID,False,,,,0.9087194800376892,3.0,0.9080555786704733,0.7564848484848485

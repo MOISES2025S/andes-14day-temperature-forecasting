@@ -1,0 +1,80 @@
+feature,group,mean_abs_SHAP,share
+CLIM_ONI,ENSO index (ONI),0.0830765030005272,0.17824026629098966
+TT_roll_std_168,Air temperature,0.06701533587541818,0.143781103929457
+HR_roll_mean_168,Relative humidity,0.05121810117558169,0.1098882074080152
+doy_cos,"Calendar (month, hour, day of year)",0.03950647586664116,0.08476096759445918
+DPD_roll_mean_168,Dew-point depression,0.035979313099696715,0.07719345562506572
+dayofyear,"Calendar (month, hour, day of year)",0.026933806895382485,0.057786362447545515
+month_sin,"Calendar (month, hour, day of year)",0.016495951964491436,0.03539199129332236
+TT_roll_mean_168,Air temperature,0.01319376017755756,0.02830715355715431
+month_cos,"Calendar (month, hour, day of year)",0.011277054154751564,0.024194869342394856
+TT_climatology,TRAIN climatology at origin,0.010162527137263058,0.02180365660220052
+doy_sin,"Calendar (month, hour, day of year)",0.007699981554705226,0.01652027604890469
+month,"Calendar (month, hour, day of year)",0.007138864861814627,0.015316402689424148
+TT_roll_std_72,Air temperature,0.006652190188958417,0.014272244351579564
+TT_lag_168,Air temperature,0.006115018426965829,0.013119744734438103
+TT_lag_48,Air temperature,0.005222494042984872,0.011204837653299195
+DPD_lag_1,Dew-point depression,0.005001849253478442,0.010731445242486046
+TT_roll_mean_72,Air temperature,0.004688691084312394,0.010059565788640944
+HR_lag_168,Relative humidity,0.00458247264261976,0.009831674596203668
+HR_roll_mean_72,Relative humidity,0.004536700613444335,0.009733470911957896
+TT_anomaly,Current anomaly,0.00414883541394414,0.008901307858061853
+DPD_lag_72,Dew-point depression,0.0041402862917235715,0.008882965754505343
+PP_lag_1,Pressure,0.0038496195915557717,0.008259341646982388
+PP,Pressure,0.003696860197473256,0.007931597048975595
+DPD_roll_mean_72,Dew-point depression,0.0036097617161224326,0.0077447276460902445
+PP_lag_3,Pressure,0.003555608130904102,0.0076285413707740364
+HR_lag_72,Relative humidity,0.003087042626463309,0.0066232361729159995
+DPD_lag_168,Dew-point depression,0.0030851767362520973,0.0066192329137981475
+DPD_roll_mean_24,Dew-point depression,0.003077206567677448,0.006602132952704207
+PP_lag_168,Pressure,0.003035398261271611,0.00651243341796447
+TT_lag_24,Air temperature,0.003008121784508475,0.006453911858845516
+PP_lag_12,Pressure,0.0027838359324879715,0.005972707564664015
+TT_lag_72,Air temperature,0.0024766765032346095,0.0053136983805200915
+HR_roll_mean_24,Relative humidity,0.002129350389268144,0.004568511753649139
+TT_roll_std_24,Air temperature,0.0019257095326148557,0.00413160120485802
+TT,Air temperature,0.0017877113771969113,0.0038355267785042326
+HR_lag_1,Relative humidity,0.0017069341364175036,0.003662219569043555
+DPD_lag_24,Dew-point depression,0.001388733419426456,0.0029795213513524677
+DPD_roll_mean_6,Dew-point depression,0.0011094148555029068,0.00238024461947758
+HR_roll_mean_6,Relative humidity,0.0009978012442318652,0.0021407781147966694
+TT_missing,Missing-value indicators,0.0009332005420391614,0.0020021775966532975
+TT_lag_1,Air temperature,0.000931951766156877,0.0019994983535730404
+TT_lag_3,Air temperature,0.0006957554777776604,0.0014927402713582917
+PP_lag_6,Pressure,0.0006735632136602152,0.0014451268677721021
+Td,Dew point,0.0005427330294775395,0.0011644312917020387
+PP_lag_48,Pressure,0.0004639038758874385,0.0009953036946087456
+HR_lag_24,Relative humidity,0.00042288200448219486,0.0009072914526517271
+HR_lag_12,Relative humidity,0.00033162333544506985,0.0007114963856586541
+hour_sin,"Calendar (month, hour, day of year)",0.0,0.0
+DD_missing,Missing-value indicators,0.0,0.0
+FF_missing,Missing-value indicators,0.0,0.0
+PP_missing,Missing-value indicators,0.0,0.0
+RR_missing,Missing-value indicators,0.0,0.0
+HR_missing,Missing-value indicators,0.0,0.0
+RR,Precipitation,0.0,0.0
+FF,Wind speed,0.0,0.0
+HR,Relative humidity,0.0,0.0
+hour,"Calendar (month, hour, day of year)",0.0,0.0
+DD_cos,Wind direction,0.0,0.0
+hour_cos,"Calendar (month, hour, day of year)",0.0,0.0
+HR_lag_3,Relative humidity,0.0,0.0
+DD_sin,Wind direction,0.0,0.0
+DPD,Dew-point depression,0.0,0.0
+DPD_lag_6,Dew-point depression,0.0,0.0
+HR_lag_48,Relative humidity,0.0,0.0
+PP_lag_24,Pressure,0.0,0.0
+DPD_lag_12,Dew-point depression,0.0,0.0
+DPD_lag_3,Dew-point depression,0.0,0.0
+HR_lag_6,Relative humidity,0.0,0.0
+TT_lag_6,Air temperature,0.0,0.0
+TT_lag_12,Air temperature,0.0,0.0
+PP_lag_72,Pressure,0.0,0.0
+HR_roll_mean_12,Relative humidity,0.0,0.0
+TT_roll_std_12,Air temperature,0.0,0.0
+TT_roll_mean_12,Air temperature,0.0,0.0
+TT_roll_std_6,Air temperature,0.0,0.0
+TT_roll_mean_6,Air temperature,0.0,0.0
+DPD_lag_48,Dew-point depression,0.0,0.0
+TT_roll_mean_24,Air temperature,0.0,0.0
+DPD_roll_mean_12,Dew-point depression,0.0,0.0

@@ -1,0 +1,227 @@
+{
+  "model": "TFT",
+  "pipeline_version": "v06.2",
+  "seed": 42,
+  "selected_config_id": 0,
+  "params": {
+    "hidden_size": 16,
+    "hidden_continuous_size": 8,
+    "attention_head_size": 4,
+    "dropout": 0.1,
+    "learning_rate": 0.001
+  },
+  "loss": "QuantileLoss",
+  "quantiles": [
+    0.05,
+    0.1,
+    0.25,
+    0.5,
+    0.75,
+    0.9,
+    0.95
+  ],
+  "device": "gpu",
+  "gpu": "Tesla T4",
+  "precision": "32-true",
+  "tag": "seed_42",
+  "fidelity": {
+    "max_epochs": 7,
+    "patience": 2,
+    "train_window_fraction": 0.25
+  },
+  "n_parameters": 35887,
+  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2024_20261207_165711_771560/models/TFT_seed_42/TFT_seed_42-epoch=00-val_loss=0.8975.ckpt",
+  "best_val_quantile_loss": 0.8974508047103882,
+  "fit_seconds": 240.0650852939998,
+  "epochs_ran": 3,
+  "global_step": 504,
+  "epochs": [
+    {
+      "tag": "seed_42",
+      "epoch": 0,
+      "seconds": 79.84,
+      "train_loss": null,
+      "val_loss": 0.8974508047103882,
+      "ram_available_gb": 7.413
+    },
+    {
+      "tag": "seed_42",
+      "epoch": 1,
+      "seconds": 79.52,
+      "train_loss": 0.9730959534645081,
+      "val_loss": 0.908038854598999,
+      "ram_available_gb": 7.376
+    },
+    {
+      "tag": "seed_42",
+      "epoch": 2,
+      "seconds": 79.54,
+      "train_loss": 0.8682417273521423,
+      "val_loss": 0.9028875827789307,
+      "ram_available_gb": 7.369
+    }
+  ],
+  "throughput_probe": null,
+  "gpu_peak_memory_gb": 1.4501,
+  "reused_marker": false,
+  "reused_from_hpo_trial": false,
+  "alignment": {
+    "VALID": {
+      "n_origins": 8250,
+      "origin_min": 43824,
+      "origin_max": 52079,
+      "target_min": 44160,
+      "target_max": 52415,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8250,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 6,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 2.3813456984100867e-07
+    },
+    "TEST": {
+      "n_origins": 8377,
+      "origin_min": 52584,
+      "origin_max": 61031,
+      "target_min": 52920,
+      "target_max": 61367,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8377,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 71,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 3.7352701731663274e-07
+    }
+  },
+  "inference": {
+    "VALID": {
+      "batches": 33,
+      "batch_size": 256,
+      "seconds": 26.117,
+      "min_ram_available_gb": 7.375
+    },
+    "TEST": {
+      "batches": 33,
+      "batch_size": 256,
+      "seconds": 26.919,
+      "min_ram_available_gb": 7.35
+    }
+  },
+  "implementation_audit": {
+    "tag": "H336_seed_42",
+    "split": "TEST",
+    "fold_test_year": 2024,
+    "seed": 42,
+    "pipeline_version": "v06.2",
+    "created_utc": "2026-12-07T17:22:43.545866+00:00",
+    "horizon_hours": 336,
+    "hourly_grid_ok": true,
+    "hourly_grid_breaks": 0,
+    "loss_class": "QuantileLoss",
+    "loss_quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "loss_ok": true,
+    "train_groups": {
+      "HUAYAO": {
+        "mean": 0.003999580229891123,
+        "std": 1.9985497824975327,
+        "n": 43656
+      }
+    },
+    "normalizer_class": "GroupNormalizer",
+    "normalizer_per_group": [
+      {
+        "group": "HUAYAO",
+        "center": 0.003999580163508654,
+        "scale": 1.9995263814926147,
+        "train_mean": 0.003999580229891123,
+        "train_std": 1.9985497824975327,
+        "ok": true
+      }
+    ],
+    "output_transformer_class": "GroupNormalizer",
+    "output_transformer_matches_dataset": true,
+    "batches_used": 8,
+    "windows_used": 2048,
+    "decoder_alignment_max_abs_diff": 2.3579849717236812e-07,
+    "target_scale_max_rel_dev": 0.0004886388778686523,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3579849717236812e-07,
+    "encoder_roundtrip_max_abs_diff": 5.960464477539063e-08,
+    "inverse_transform_probe_max_abs_diff": 1.0849907994270325e-07,
+    "RMSE_lead1_base": 1.6945118922406373,
+    "RMSE_lead1_perm_target": 1.6953671955703546,
+    "RMSE_lead1_perm_unknown": 1.6935879468696668,
+    "RMSE_lead3_base": 1.695984366444181,
+    "RMSE_lead3_perm_target": 1.6962705799368165,
+    "RMSE_lead3_perm_unknown": 1.696412497321227,
+    "RMSE_lead6_base": 1.6933302155804315,
+    "RMSE_lead6_perm_target": 1.6933963683380058,
+    "RMSE_lead6_perm_unknown": 1.6933589149660555,
+    "RMSE_lead12_base": 1.7005448409199504,
+    "RMSE_lead12_perm_target": 1.7005648808695613,
+    "RMSE_lead12_perm_unknown": 1.7004641612148457,
+    "RMSE_lead24_base": 1.6983798131232537,
+    "RMSE_lead24_perm_target": 1.6984261803924603,
+    "RMSE_lead24_perm_unknown": 1.6984602620547429,
+    "RMSE_lead168_base": 1.6925479869866944,
+    "RMSE_lead168_perm_target": 1.6925684305129618,
+    "RMSE_lead168_perm_unknown": 1.6927533618892425,
+    "RMSE_lead336_base": 1.713304472550063,
+    "RMSE_lead336_perm_target": 1.7132938751077968,
+    "RMSE_lead336_perm_unknown": 1.7136134819319908,
+    "lead1_RMSE_ratio_perm_target_over_base": 1.0005047490865269,
+    "mean_abs_change_lead1_when_target_permuted": 0.003041436444618739,
+    "uses_recent_target_information": false,
+    "pred_median_lead1_sd": 0.06457820962675719,
+    "target_lead1_sd": 1.6106905919839003,
+    "critical_failures": [],
+    "warnings": [
+      "Escala de salida atípica a 1 h: DE pred 0.065 vs DE obs 1.611.",
+      "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
+    ],
+    "status": "WARNING",
+    "methodologically_validated": true
+  },
+  "encoder_hours": 168,
+  "horizon_hours": 336,
+  "batch_size": 64,
+  "eval_batch_size": 256,
+  "patience": 2,
+  "dataloader_workers": 1,
+  "deterministic_algorithms_strict": false,
+  "seed_controlled": true,
+  "known_reals": [
+    "month",
+    "hour",
+    "dayofyear",
+    "hour_sin",
+    "hour_cos",
+    "month_sin",
+    "month_cos",
+    "doy_sin",
+    "doy_cos"
+  ],
+  "unknown_reals": [
+    "target",
+    "HR",
+    "RR",
+    "PP",
+    "FF",
+    "DD_sin",
+    "DD_cos",
+    "DPD",
+    "CLIM_ONI"
+  ],
+  "inference_method": "streaming forward; se conservan solo cuantiles del horizonte objetivo y agregados por horizonte"
+}

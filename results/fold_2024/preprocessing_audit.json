@@ -1,0 +1,53 @@
+{
+  "rows": 70128,
+  "duplicates_removed": 0,
+  "missing_hour_count": 0,
+  "start": "2018-01-01 00:00:00",
+  "end": "2025-12-31 23:00:00",
+  "imputation": {
+    "TT": {
+      "train_global_median": 10.896415000000001,
+      "train_seasonal_groups": 288
+    },
+    "HR": {
+      "train_global_median": 62.932415,
+      "train_seasonal_groups": 288
+    },
+    "RR": {
+      "train_global_median": 0.0,
+      "train_seasonal_groups": 288
+    },
+    "PP": {
+      "train_global_median": 686.905,
+      "train_seasonal_groups": 288
+    },
+    "FF": {
+      "train_global_median": 1.68451,
+      "train_seasonal_groups": 288
+    },
+    "DD": {
+      "train_global_median": 176.376665,
+      "train_seasonal_groups": 288
+    }
+  },
+  "dew_point_depression": {
+    "enabled": true,
+    "formula": "Td = b*g/(a-g), g = ln(RH/100) + a*T/(b+T); DPD = T - Td",
+    "magnus_a": 17.625,
+    "magnus_b": 243.04,
+    "hr_scale_applied": 1.0,
+    "hr_clipped_share": 0.0,
+    "dpd_train_mean": 8.387351257443527
+  },
+  "original_download_dates": [
+    20260526
+  ],
+  "missing_original_by_meteo": {
+    "TT": 700,
+    "HR": 700,
+    "RR": 700,
+    "PP": 700,
+    "FF": 700,
+    "DD": 700
+  }
+}
