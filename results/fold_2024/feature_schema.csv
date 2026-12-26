@@ -1,12 +1,10 @@
 feature
-month
 hour
 TT
 HR
 RR
 PP
 FF
-dayofyear
 TT_missing
 HR_missing
 RR_missing
@@ -76,5 +74,8 @@ TT_roll_std_168
 HR_roll_mean_168
 DPD_roll_mean_168
 CLIM_ONI
+CLIM_MJO_PC1
+CLIM_MJO_PC2
+CLIM_MJO_AMP
 TT_climatology
 TT_anomaly

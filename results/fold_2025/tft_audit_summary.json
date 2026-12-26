@@ -1,9 +1,9 @@
 {
   "fold_test_year": 2025,
-  "pipeline_version": "v06.2",
+  "pipeline_version": "Vs02",
   "overall_status": "WARNING",
   "methodologically_validated": true,
-  "n_audits": 8,
+  "n_audits": 12,
   "audits": [
     {
       "tag": "H24_short_check_seed_123",
@@ -34,6 +34,34 @@
       "uses_recent_target_information": true
     },
     {
+      "tag": "H336_refit_seed_123",
+      "status": "WARNING",
+      "n_critical": 0,
+      "n_warnings": 1,
+      "uses_recent_target_information": false
+    },
+    {
+      "tag": "H336_refit_seed_2025",
+      "status": "WARNING",
+      "n_critical": 0,
+      "n_warnings": 2,
+      "uses_recent_target_information": false
+    },
+    {
+      "tag": "H336_refit_seed_3407",
+      "status": "WARNING",
+      "n_critical": 0,
+      "n_warnings": 2,
+      "uses_recent_target_information": false
+    },
+    {
+      "tag": "H336_refit_seed_42",
+      "status": "WARNING",
+      "n_critical": 0,
+      "n_warnings": 2,
+      "uses_recent_target_information": false
+    },
+    {
       "tag": "H336_seed_123",
       "status": "WARNING",
       "n_critical": 0,
@@ -44,7 +72,7 @@
       "tag": "H336_seed_2025",
       "status": "WARNING",
       "n_critical": 0,
-      "n_warnings": 1,
+      "n_warnings": 2,
       "uses_recent_target_information": false
     },
     {
@@ -58,7 +86,7 @@
       "tag": "H336_seed_42",
       "status": "WARNING",
       "n_critical": 0,
-      "n_warnings": 2,
+      "n_warnings": 1,
       "uses_recent_target_information": false
     }
   ],

@@ -1,13 +1,13 @@
 {
   "model": "TFT",
-  "pipeline_version": "v06.2",
+  "pipeline_version": "Vs02",
   "seed": 42,
-  "selected_config_id": 0,
+  "selected_config_id": 3,
   "params": {
-    "hidden_size": 16,
+    "hidden_size": 8,
     "hidden_continuous_size": 8,
-    "attention_head_size": 4,
-    "dropout": 0.1,
+    "attention_head_size": 2,
+    "dropout": 0.2,
     "learning_rate": 0.001
   },
   "loss": "QuantileLoss",
@@ -29,42 +29,80 @@
     "patience": 2,
     "train_window_fraction": 0.25
   },
-  "n_parameters": 35887,
-  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/models/TFT_seed_42/TFT_seed_42-epoch=00-val_loss=0.9283.ckpt",
-  "best_val_quantile_loss": 0.9282762408256531,
-  "fit_seconds": 273.3697228699998,
+  "n_parameters": 16520,
+  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2025_20261224_132109_061249/models/TFT_seed_42/TFT_seed_42-epoch=00-val_loss=0.9353.ckpt",
+  "best_val_quantile_loss": 0.9353154897689819,
+  "fit_seconds": 125.38019550400031,
   "epochs_ran": 3,
   "global_step": 606,
   "epochs": [
     {
       "tag": "seed_42",
       "epoch": 0,
-      "seconds": 91.03,
+      "seconds": 41.86,
       "train_loss": null,
-      "val_loss": 0.9282762408256531,
-      "ram_available_gb": 7.207
+      "val_loss": 0.9353154897689819,
+      "ram_available_gb": 6.911
     },
     {
       "tag": "seed_42",
       "epoch": 1,
-      "seconds": 90.77,
-      "train_loss": 0.9565367102622986,
-      "val_loss": 0.9308956265449524,
-      "ram_available_gb": 7.189
+      "seconds": 41.8,
+      "train_loss": 0.9636453986167908,
+      "val_loss": 0.966600239276886,
+      "ram_available_gb": 6.902
     },
     {
       "tag": "seed_42",
       "epoch": 2,
-      "seconds": 90.69,
-      "train_loss": 0.8693466782569885,
-      "val_loss": 0.9506757855415344,
-      "ram_available_gb": 7.184
+      "seconds": 40.74,
+      "train_loss": 0.8947200179100037,
+      "val_loss": 0.9862641096115112,
+      "ram_available_gb": 6.889
     }
   ],
   "throughput_probe": null,
-  "gpu_peak_memory_gb": 1.4501,
+  "gpu_peak_memory_gb": 0.7743,
   "reused_marker": false,
   "reused_from_hpo_trial": false,
+  "refit_train_valid": true,
+  "refit_info": {
+    "tag": "refit_seed_42",
+    "seed": 42,
+    "params": {
+      "hidden_size": 8,
+      "hidden_continuous_size": 8,
+      "attention_head_size": 2,
+      "dropout": 0.2,
+      "learning_rate": 0.001
+    },
+    "fidelity": {
+      "max_epochs": 1,
+      "patience": 6,
+      "train_window_fraction": 0.25,
+      "checkpoint": "last"
+    },
+    "n_parameters": 16520,
+    "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2025_20261224_132109_061249/models/TFT_refit_seed_42/last.ckpt",
+    "best_val_quantile_loss": 0.9110285043716431,
+    "fit_seconds": 48.58209555099984,
+    "epochs_ran": 1,
+    "global_step": 237,
+    "epochs": [
+      {
+        "tag": "refit_seed_42",
+        "epoch": 0,
+        "seconds": 47.59,
+        "train_loss": null,
+        "val_loss": 0.9110285043716431,
+        "ram_available_gb": 6.933
+      }
+    ],
+    "throughput_probe": null,
+    "gpu_peak_memory_gb": 0.7744,
+    "reused_marker": false
+  },
+  "fit_seconds_total": 173.96229105500015,
   "alignment": {
     "VALID": {
       "n_origins": 8209,
@@ -79,7 +117,7 @@
         "share_within_1e-6": 1.0
       },
       "windows_excluded_missing_target": 71,
-      "decoder_target_vs_TT_anomaly_max_abs_diff": 3.396199552696544e-07
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 4.7597359120743477e-07
     },
     "TEST": {
       "n_origins": 8369,
@@ -94,30 +132,30 @@
         "share_within_1e-6": 1.0
       },
       "windows_excluded_missing_target": 55,
-      "decoder_target_vs_TT_anomaly_max_abs_diff": 4.553682089181166e-07
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 4.705265066462516e-07
     }
   },
   "inference": {
     "VALID": {
       "batches": 33,
       "batch_size": 256,
-      "seconds": 25.638,
-      "min_ram_available_gb": 7.191
+      "seconds": 9.271,
+      "min_ram_available_gb": 6.877
     },
     "TEST": {
       "batches": 33,
       "batch_size": 256,
-      "seconds": 26.378,
-      "min_ram_available_gb": 7.162
+      "seconds": 9.352,
+      "min_ram_available_gb": 6.924
     }
   },
   "implementation_audit": {
     "tag": "H336_seed_42",
-    "split": "TEST",
+    "split": "VALID",
     "fold_test_year": 2025,
     "seed": 42,
-    "pipeline_version": "v06.2",
-    "created_utc": "2026-12-07T15:32:39.908092+00:00",
+    "pipeline_version": "Vs02",
+    "created_utc": "2026-12-24T14:05:02.608009+00:00",
     "horizon_hours": 336,
     "hourly_grid_ok": true,
     "hourly_grid_breaks": 0,
@@ -134,8 +172,8 @@
     "loss_ok": true,
     "train_groups": {
       "HUAYAO": {
-        "mean": -0.0007600112776448203,
-        "std": 2.001354609915567,
+        "mean": 0.0018955494796672472,
+        "std": 2.001382783485479,
         "n": 52416
       }
     },
@@ -143,10 +181,10 @@
     "normalizer_per_group": [
       {
         "group": "HUAYAO",
-        "center": -0.0007600113749504089,
-        "scale": 2.002331256866455,
-        "train_mean": -0.0007600112776448203,
-        "train_std": 2.001354609915567,
+        "center": 0.0018955497071146965,
+        "scale": 2.002359390258789,
+        "train_mean": 0.0018955494796672472,
+        "train_std": 2.001382783485479,
         "ok": true
       }
     ],
@@ -154,37 +192,118 @@
     "output_transformer_matches_dataset": true,
     "batches_used": 8,
     "windows_used": 2048,
-    "decoder_alignment_max_abs_diff": 2.3521505454482394e-07,
+    "decoder_alignment_max_abs_diff": 2.3566868279090158e-07,
     "target_scale_max_rel_dev": 0.00048792362213134766,
-    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3521505454482394e-07,
-    "encoder_roundtrip_max_abs_diff": 2.9802322387695312e-08,
-    "inverse_transform_probe_max_abs_diff": 6.705522537231445e-08,
-    "RMSE_lead1_base": 1.7881024507541512,
-    "RMSE_lead1_perm_target": 1.7867182358304938,
-    "RMSE_lead1_perm_unknown": 1.7842809304821103,
-    "RMSE_lead3_base": 1.7904804382633763,
-    "RMSE_lead3_perm_target": 1.7895343410384588,
-    "RMSE_lead3_perm_unknown": 1.7880467682064431,
-    "RMSE_lead6_base": 1.7914311109261594,
-    "RMSE_lead6_perm_target": 1.7909929946367174,
-    "RMSE_lead6_perm_unknown": 1.7895769750813109,
-    "RMSE_lead12_base": 1.7923019131546276,
-    "RMSE_lead12_perm_target": 1.7918126011237216,
-    "RMSE_lead12_perm_unknown": 1.7904587087920854,
-    "RMSE_lead24_base": 1.7847319929406302,
-    "RMSE_lead24_perm_target": 1.7841031884483285,
-    "RMSE_lead24_perm_unknown": 1.7832683249153962,
-    "RMSE_lead168_base": 1.7392389842564064,
-    "RMSE_lead168_perm_target": 1.73925875933984,
-    "RMSE_lead168_perm_unknown": 1.739275903146513,
-    "RMSE_lead336_base": 1.7316602489082766,
-    "RMSE_lead336_perm_target": 1.7316464973305685,
-    "RMSE_lead336_perm_unknown": 1.7298201572072767,
-    "lead1_RMSE_ratio_perm_target_over_base": 0.9992258749362636,
-    "mean_abs_change_lead1_when_target_permuted": 0.008882981279839441,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3566868279090158e-07,
+    "encoder_roundtrip_max_abs_diff": 1.1920928955078125e-07,
+    "inverse_transform_probe_max_abs_diff": 1.2200325727462769e-07,
+    "RMSE_lead1_base": 1.7011772874747553,
+    "RMSE_lead1_perm_target": 1.7017022682848153,
+    "RMSE_lead1_perm_unknown": 1.7020712896971069,
+    "RMSE_lead3_base": 1.6895978221103143,
+    "RMSE_lead3_perm_target": 1.689675764106759,
+    "RMSE_lead3_perm_unknown": 1.6897152282526655,
+    "RMSE_lead6_base": 1.6858026244876847,
+    "RMSE_lead6_perm_target": 1.685808814351379,
+    "RMSE_lead6_perm_unknown": 1.685810640341884,
+    "RMSE_lead12_base": 1.6943234037270878,
+    "RMSE_lead12_perm_target": 1.6943235733910664,
+    "RMSE_lead12_perm_unknown": 1.6942978153204364,
+    "RMSE_lead24_base": 1.693396283015555,
+    "RMSE_lead24_perm_target": 1.693396428535532,
+    "RMSE_lead24_perm_unknown": 1.6933745260967683,
+    "RMSE_lead168_base": 1.689295132147193,
+    "RMSE_lead168_perm_target": 1.6892921309988838,
+    "RMSE_lead168_perm_unknown": 1.6893552160876717,
+    "RMSE_lead336_base": 1.7160504035425,
+    "RMSE_lead336_perm_target": 1.716047445235154,
+    "RMSE_lead336_perm_unknown": 1.7161568832249687,
+    "lead1_RMSE_ratio_perm_target_over_base": 1.0003085985299272,
+    "mean_abs_change_lead1_when_target_permuted": 0.0007233952637761831,
     "uses_recent_target_information": false,
-    "pred_median_lead1_sd": 0.056530741493720955,
-    "target_lead1_sd": 1.7794770321713307,
+    "pred_median_lead1_sd": 0.1074509169680266,
+    "target_lead1_sd": 1.6091914124315245,
+    "critical_failures": [],
+    "warnings": [
+      "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
+    ],
+    "status": "WARNING",
+    "methodologically_validated": true
+  },
+  "implementation_audit_refit": {
+    "tag": "H336_refit_seed_42",
+    "split": "TEST",
+    "fold_test_year": 2025,
+    "seed": 42,
+    "pipeline_version": "Vs02",
+    "created_utc": "2026-12-24T14:06:19.216570+00:00",
+    "horizon_hours": 336,
+    "hourly_grid_ok": true,
+    "hourly_grid_breaks": 0,
+    "loss_class": "QuantileLoss",
+    "loss_quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "loss_ok": true,
+    "train_groups": {
+      "HUAYAO": {
+        "mean": -0.0005630757296696959,
+        "std": 2.0171600814583273,
+        "n": 61200
+      }
+    },
+    "normalizer_class": "GroupNormalizer",
+    "normalizer_per_group": [
+      {
+        "group": "HUAYAO",
+        "center": -0.0005630755331367254,
+        "scale": 2.018136739730835,
+        "train_mean": -0.0005630757296696959,
+        "train_std": 2.0171600814583273,
+        "ok": true
+      }
+    ],
+    "output_transformer_class": "GroupNormalizer",
+    "output_transformer_matches_dataset": true,
+    "batches_used": 8,
+    "windows_used": 2048,
+    "decoder_alignment_max_abs_diff": 2.3775867497022318e-07,
+    "target_scale_max_rel_dev": 0.00048410892486572266,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3775867497022318e-07,
+    "encoder_roundtrip_max_abs_diff": 4.76837158203125e-07,
+    "inverse_transform_probe_max_abs_diff": 6.915070116519928e-08,
+    "RMSE_lead1_base": 1.7713953304839978,
+    "RMSE_lead1_perm_target": 1.770758318769793,
+    "RMSE_lead1_perm_unknown": 1.7710464981394427,
+    "RMSE_lead3_base": 1.7735853580720435,
+    "RMSE_lead3_perm_target": 1.7731530987018982,
+    "RMSE_lead3_perm_unknown": 1.7719084204314166,
+    "RMSE_lead6_base": 1.7748487075292358,
+    "RMSE_lead6_perm_target": 1.7744300486378755,
+    "RMSE_lead6_perm_unknown": 1.7728336703241556,
+    "RMSE_lead12_base": 1.776315971616374,
+    "RMSE_lead12_perm_target": 1.7760023115577124,
+    "RMSE_lead12_perm_unknown": 1.774463341937098,
+    "RMSE_lead24_base": 1.7668148474410608,
+    "RMSE_lead24_perm_target": 1.7664378486061725,
+    "RMSE_lead24_perm_unknown": 1.7651150685296688,
+    "RMSE_lead168_base": 1.7238027049965967,
+    "RMSE_lead168_perm_target": 1.7239321675053512,
+    "RMSE_lead168_perm_unknown": 1.7245437419081626,
+    "RMSE_lead336_base": 1.7281369168593392,
+    "RMSE_lead336_perm_target": 1.7281809081564172,
+    "RMSE_lead336_perm_unknown": 1.7281528529074213,
+    "lead1_RMSE_ratio_perm_target_over_base": 0.999640389864847,
+    "mean_abs_change_lead1_when_target_permuted": 0.0028810773126508593,
+    "uses_recent_target_information": false,
+    "pred_median_lead1_sd": 0.056633900898150326,
+    "target_lead1_sd": 1.7785301441410701,
     "critical_failures": [],
     "warnings": [
       "Escala de salida atípica a 1 h: DE pred 0.057 vs DE obs 1.779.",
@@ -202,9 +321,7 @@
   "deterministic_algorithms_strict": false,
   "seed_controlled": true,
   "known_reals": [
-    "month",
     "hour",
-    "dayofyear",
     "hour_sin",
     "hour_cos",
     "month_sin",
@@ -221,7 +338,10 @@
     "DD_sin",
     "DD_cos",
     "DPD",
-    "CLIM_ONI"
+    "CLIM_ONI",
+    "CLIM_MJO_PC1",
+    "CLIM_MJO_PC2",
+    "CLIM_MJO_AMP"
   ],
   "inference_method": "streaming forward; se conservan solo cuantiles del horizonte objetivo y agregados por horizonte"
 }

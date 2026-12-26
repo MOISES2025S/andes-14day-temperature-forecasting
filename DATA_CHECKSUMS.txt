@@ -1,0 +1,3 @@
+# SHA-256 of the IGP source file used (computed by the authors on their downloaded copy; not redistributed)
+# File: IGP_EstacionEMA_data_2018_2025.csv | cut-off date (FECHA_CORTE) 20260526 | 70,128 data rows | 5,259,481 bytes
+16eac745a96277b467300e461a7be5fd57df07228ed9d0c798d14d4d2222f410  IGP_EstacionEMA_data_2018_2025.csv

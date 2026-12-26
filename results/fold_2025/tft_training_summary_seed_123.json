@@ -1,13 +1,13 @@
 {
   "model": "TFT",
-  "pipeline_version": "v06.2",
+  "pipeline_version": "Vs02",
   "seed": 123,
-  "selected_config_id": 0,
+  "selected_config_id": 3,
   "params": {
-    "hidden_size": 16,
+    "hidden_size": 8,
     "hidden_continuous_size": 8,
-    "attention_head_size": 4,
-    "dropout": 0.1,
+    "attention_head_size": 2,
+    "dropout": 0.2,
     "learning_rate": 0.001
   },
   "loss": "QuantileLoss",
@@ -29,42 +29,160 @@
     "patience": 2,
     "train_window_fraction": 0.25
   },
-  "n_parameters": 35887,
-  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2025_20261207_144609_401483/models/TFT_seed_123/TFT_seed_123-epoch=00-val_loss=0.9254.ckpt",
-  "best_val_quantile_loss": 0.9253949522972107,
-  "fit_seconds": 273.07667326,
-  "epochs_ran": 3,
-  "global_step": 606,
+  "n_parameters": 16520,
+  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2025_20261224_132109_061249/models/TFT_seed_123/TFT_seed_123-epoch=06-val_loss=0.9034.ckpt",
+  "best_val_quantile_loss": 0.9034469127655029,
+  "fit_seconds": 291.5424938719998,
+  "epochs_ran": 7,
+  "global_step": 1414,
   "epochs": [
     {
       "tag": "seed_123",
       "epoch": 0,
-      "seconds": 90.93,
+      "seconds": 40.76,
       "train_loss": null,
-      "val_loss": 0.9253949522972107,
-      "ram_available_gb": 6.978
+      "val_loss": 0.9656924605369568,
+      "ram_available_gb": 6.753
     },
     {
       "tag": "seed_123",
       "epoch": 1,
-      "seconds": 90.43,
-      "train_loss": 0.9409360885620117,
-      "val_loss": 0.9318343997001648,
-      "ram_available_gb": 6.956
+      "seconds": 41.21,
+      "train_loss": 1.0773941278457642,
+      "val_loss": 0.9181116223335266,
+      "ram_available_gb": 6.74
     },
     {
       "tag": "seed_123",
       "epoch": 2,
-      "seconds": 90.58,
-      "train_loss": 0.8678796887397766,
-      "val_loss": 0.9533604383468628,
-      "ram_available_gb": 6.945
+      "seconds": 42.04,
+      "train_loss": 0.8857579231262207,
+      "val_loss": 0.9160282611846924,
+      "ram_available_gb": 6.741
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 3,
+      "seconds": 40.66,
+      "train_loss": 0.8694132566452026,
+      "val_loss": 0.9151492714881897,
+      "ram_available_gb": 6.726
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 4,
+      "seconds": 41.35,
+      "train_loss": 0.8631373643875122,
+      "val_loss": 0.9056389331817627,
+      "ram_available_gb": 6.738
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 5,
+      "seconds": 42.1,
+      "train_loss": 0.8583712577819824,
+      "val_loss": 0.9114195108413696,
+      "ram_available_gb": 6.747
+    },
+    {
+      "tag": "seed_123",
+      "epoch": 6,
+      "seconds": 40.72,
+      "train_loss": 0.8553351759910583,
+      "val_loss": 0.9034469127655029,
+      "ram_available_gb": 6.729
     }
   ],
   "throughput_probe": null,
-  "gpu_peak_memory_gb": 1.4501,
+  "gpu_peak_memory_gb": 0.7743,
   "reused_marker": false,
   "reused_from_hpo_trial": false,
+  "refit_train_valid": true,
+  "refit_info": {
+    "tag": "refit_seed_123",
+    "seed": 123,
+    "params": {
+      "hidden_size": 8,
+      "hidden_continuous_size": 8,
+      "attention_head_size": 2,
+      "dropout": 0.2,
+      "learning_rate": 0.001
+    },
+    "fidelity": {
+      "max_epochs": 7,
+      "patience": 12,
+      "train_window_fraction": 0.25,
+      "checkpoint": "last"
+    },
+    "n_parameters": 16520,
+    "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2025_20261224_132109_061249/models/TFT_refit_seed_123/last.ckpt",
+    "best_val_quantile_loss": 0.8357313871383667,
+    "fit_seconds": 333.7483697910002,
+    "epochs_ran": 7,
+    "global_step": 1659,
+    "epochs": [
+      {
+        "tag": "refit_seed_123",
+        "epoch": 0,
+        "seconds": 47.62,
+        "train_loss": null,
+        "val_loss": 0.918407142162323,
+        "ram_available_gb": 6.878
+      },
+      {
+        "tag": "refit_seed_123",
+        "epoch": 1,
+        "seconds": 46.99,
+        "train_loss": 1.056599736213684,
+        "val_loss": 0.8859650492668152,
+        "ram_available_gb": 6.85
+      },
+      {
+        "tag": "refit_seed_123",
+        "epoch": 2,
+        "seconds": 46.67,
+        "train_loss": 0.8835594058036804,
+        "val_loss": 0.8782057762145996,
+        "ram_available_gb": 6.863
+      },
+      {
+        "tag": "refit_seed_123",
+        "epoch": 3,
+        "seconds": 46.84,
+        "train_loss": 0.8708651661872864,
+        "val_loss": 0.8576525449752808,
+        "ram_available_gb": 6.855
+      },
+      {
+        "tag": "refit_seed_123",
+        "epoch": 4,
+        "seconds": 46.77,
+        "train_loss": 0.8638212084770203,
+        "val_loss": 0.8407196998596191,
+        "ram_available_gb": 6.86
+      },
+      {
+        "tag": "refit_seed_123",
+        "epoch": 5,
+        "seconds": 47.69,
+        "train_loss": 0.8566537499427795,
+        "val_loss": 0.8364157676696777,
+        "ram_available_gb": 6.839
+      },
+      {
+        "tag": "refit_seed_123",
+        "epoch": 6,
+        "seconds": 47.64,
+        "train_loss": 0.8511002659797668,
+        "val_loss": 0.8357313871383667,
+        "ram_available_gb": 6.861
+      }
+    ],
+    "throughput_probe": null,
+    "gpu_peak_memory_gb": 0.7744,
+    "reused_marker": false
+  },
+  "fit_seconds_total": 625.290863663,
   "alignment": {
     "VALID": {
       "n_origins": 8209,
@@ -79,7 +197,7 @@
         "share_within_1e-6": 1.0
       },
       "windows_excluded_missing_target": 71,
-      "decoder_target_vs_TT_anomaly_max_abs_diff": 3.396199552696544e-07
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 4.7597359120743477e-07
     },
     "TEST": {
       "n_origins": 8369,
@@ -94,30 +212,30 @@
         "share_within_1e-6": 1.0
       },
       "windows_excluded_missing_target": 55,
-      "decoder_target_vs_TT_anomaly_max_abs_diff": 4.553682089181166e-07
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 4.705265066462516e-07
     }
   },
   "inference": {
     "VALID": {
       "batches": 33,
       "batch_size": 256,
-      "seconds": 25.637,
-      "min_ram_available_gb": 7.148
+      "seconds": 9.21,
+      "min_ram_available_gb": 6.896
     },
     "TEST": {
       "batches": 33,
       "batch_size": 256,
-      "seconds": 26.113,
-      "min_ram_available_gb": 7.14
+      "seconds": 9.93,
+      "min_ram_available_gb": 6.901
     }
   },
   "implementation_audit": {
     "tag": "H336_seed_123",
-    "split": "TEST",
+    "split": "VALID",
     "fold_test_year": 2025,
     "seed": 123,
-    "pipeline_version": "v06.2",
-    "created_utc": "2026-12-07T15:38:27.575469+00:00",
+    "pipeline_version": "Vs02",
+    "created_utc": "2026-12-24T14:11:31.222473+00:00",
     "horizon_hours": 336,
     "hourly_grid_ok": true,
     "hourly_grid_breaks": 0,
@@ -134,8 +252,8 @@
     "loss_ok": true,
     "train_groups": {
       "HUAYAO": {
-        "mean": -0.0007600112776448203,
-        "std": 2.001354609915567,
+        "mean": 0.0018955494796672472,
+        "std": 2.001382783485479,
         "n": 52416
       }
     },
@@ -143,10 +261,10 @@
     "normalizer_per_group": [
       {
         "group": "HUAYAO",
-        "center": -0.0007600113749504089,
-        "scale": 2.002331256866455,
-        "train_mean": -0.0007600112776448203,
-        "train_std": 2.001354609915567,
+        "center": 0.0018955497071146965,
+        "scale": 2.002359390258789,
+        "train_mean": 0.0018955494796672472,
+        "train_std": 2.001382783485479,
         "ok": true
       }
     ],
@@ -154,37 +272,118 @@
     "output_transformer_matches_dataset": true,
     "batches_used": 8,
     "windows_used": 2048,
-    "decoder_alignment_max_abs_diff": 2.3521505454482394e-07,
+    "decoder_alignment_max_abs_diff": 2.3566868279090158e-07,
     "target_scale_max_rel_dev": 0.00048792362213134766,
-    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3521505454482394e-07,
-    "encoder_roundtrip_max_abs_diff": 2.9802322387695312e-08,
-    "inverse_transform_probe_max_abs_diff": 6.705522537231445e-08,
-    "RMSE_lead1_base": 1.7525846695003227,
-    "RMSE_lead1_perm_target": 1.765580259848298,
-    "RMSE_lead1_perm_unknown": 1.7734375122947188,
-    "RMSE_lead3_base": 1.770463550492552,
-    "RMSE_lead3_perm_target": 1.7733399741032485,
-    "RMSE_lead3_perm_unknown": 1.7765530369557547,
-    "RMSE_lead6_base": 1.7780162158484403,
-    "RMSE_lead6_perm_target": 1.7763493185943273,
-    "RMSE_lead6_perm_unknown": 1.777404261939285,
-    "RMSE_lead12_base": 1.779795322223842,
-    "RMSE_lead12_perm_target": 1.7777499908595547,
-    "RMSE_lead12_perm_unknown": 1.7784260822345088,
-    "RMSE_lead24_base": 1.7716055113616445,
-    "RMSE_lead24_perm_target": 1.7695035169016238,
-    "RMSE_lead24_perm_unknown": 1.7706517436998304,
-    "RMSE_lead168_base": 1.7382564487550058,
-    "RMSE_lead168_perm_target": 1.7356470140433091,
-    "RMSE_lead168_perm_unknown": 1.7391044072182942,
-    "RMSE_lead336_base": 1.7389558646769483,
-    "RMSE_lead336_perm_target": 1.7392655042636889,
-    "RMSE_lead336_perm_unknown": 1.7406561400761082,
-    "lead1_RMSE_ratio_perm_target_over_base": 1.0074150998660056,
-    "mean_abs_change_lead1_when_target_permuted": 0.03171619993744912,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3566868279090158e-07,
+    "encoder_roundtrip_max_abs_diff": 1.1920928955078125e-07,
+    "inverse_transform_probe_max_abs_diff": 1.2200325727462769e-07,
+    "RMSE_lead1_base": 1.6876349135150759,
+    "RMSE_lead1_perm_target": 1.6888391651720305,
+    "RMSE_lead1_perm_unknown": 1.69142125450352,
+    "RMSE_lead3_base": 1.6785694462470606,
+    "RMSE_lead3_perm_target": 1.6785549517028873,
+    "RMSE_lead3_perm_unknown": 1.6792280887829123,
+    "RMSE_lead6_base": 1.677982691965629,
+    "RMSE_lead6_perm_target": 1.6772509848964838,
+    "RMSE_lead6_perm_unknown": 1.677248406782939,
+    "RMSE_lead12_base": 1.6857574620877662,
+    "RMSE_lead12_perm_target": 1.6857759124939167,
+    "RMSE_lead12_perm_unknown": 1.6854665957315842,
+    "RMSE_lead24_base": 1.6874678736488817,
+    "RMSE_lead24_perm_target": 1.6874661297971094,
+    "RMSE_lead24_perm_unknown": 1.6873810112212448,
+    "RMSE_lead168_base": 1.6838724574484314,
+    "RMSE_lead168_perm_target": 1.6838880646735424,
+    "RMSE_lead168_perm_unknown": 1.6837330110199722,
+    "RMSE_lead336_base": 1.692165930270111,
+    "RMSE_lead336_perm_target": 1.6921556824314845,
+    "RMSE_lead336_perm_unknown": 1.6920623240077737,
+    "lead1_RMSE_ratio_perm_target_over_base": 1.0007135735622146,
+    "mean_abs_change_lead1_when_target_permuted": 0.015134643697820138,
     "uses_recent_target_information": false,
-    "pred_median_lead1_sd": 0.09276858941760432,
-    "target_lead1_sd": 1.7794770321713307,
+    "pred_median_lead1_sd": 0.1464898070603964,
+    "target_lead1_sd": 1.6091914124315245,
+    "critical_failures": [],
+    "warnings": [
+      "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
+    ],
+    "status": "WARNING",
+    "methodologically_validated": true
+  },
+  "implementation_audit_refit": {
+    "tag": "H336_refit_seed_123",
+    "split": "TEST",
+    "fold_test_year": 2025,
+    "seed": 123,
+    "pipeline_version": "Vs02",
+    "created_utc": "2026-12-24T14:17:32.562912+00:00",
+    "horizon_hours": 336,
+    "hourly_grid_ok": true,
+    "hourly_grid_breaks": 0,
+    "loss_class": "QuantileLoss",
+    "loss_quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "loss_ok": true,
+    "train_groups": {
+      "HUAYAO": {
+        "mean": -0.0005630757296696959,
+        "std": 2.0171600814583273,
+        "n": 61200
+      }
+    },
+    "normalizer_class": "GroupNormalizer",
+    "normalizer_per_group": [
+      {
+        "group": "HUAYAO",
+        "center": -0.0005630755331367254,
+        "scale": 2.018136739730835,
+        "train_mean": -0.0005630757296696959,
+        "train_std": 2.0171600814583273,
+        "ok": true
+      }
+    ],
+    "output_transformer_class": "GroupNormalizer",
+    "output_transformer_matches_dataset": true,
+    "batches_used": 8,
+    "windows_used": 2048,
+    "decoder_alignment_max_abs_diff": 2.3775867497022318e-07,
+    "target_scale_max_rel_dev": 0.00048410892486572266,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3775867497022318e-07,
+    "encoder_roundtrip_max_abs_diff": 4.76837158203125e-07,
+    "inverse_transform_probe_max_abs_diff": 6.915070116519928e-08,
+    "RMSE_lead1_base": 1.7781755665912984,
+    "RMSE_lead1_perm_target": 1.776946503084631,
+    "RMSE_lead1_perm_unknown": 1.7878240730875004,
+    "RMSE_lead3_base": 1.7726295795958282,
+    "RMSE_lead3_perm_target": 1.7718272000371815,
+    "RMSE_lead3_perm_unknown": 1.7783450996380648,
+    "RMSE_lead6_base": 1.77433860478088,
+    "RMSE_lead6_perm_target": 1.7732404772466293,
+    "RMSE_lead6_perm_unknown": 1.7759144475041218,
+    "RMSE_lead12_base": 1.7826517111396627,
+    "RMSE_lead12_perm_target": 1.7813780165225794,
+    "RMSE_lead12_perm_unknown": 1.7854246620307523,
+    "RMSE_lead24_base": 1.7783292366689323,
+    "RMSE_lead24_perm_target": 1.7760714615361517,
+    "RMSE_lead24_perm_unknown": 1.7823686463238428,
+    "RMSE_lead168_base": 1.7608289053094555,
+    "RMSE_lead168_perm_target": 1.7593538435670295,
+    "RMSE_lead168_perm_unknown": 1.7601682727573105,
+    "RMSE_lead336_base": 1.739204951814247,
+    "RMSE_lead336_perm_target": 1.7410266285121012,
+    "RMSE_lead336_perm_unknown": 1.729533764384474,
+    "lead1_RMSE_ratio_perm_target_over_base": 0.9993088064363501,
+    "mean_abs_change_lead1_when_target_permuted": 0.009895041066187105,
+    "uses_recent_target_information": false,
+    "pred_median_lead1_sd": 0.20466596428801717,
+    "target_lead1_sd": 1.7785301441410701,
     "critical_failures": [],
     "warnings": [
       "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
@@ -201,9 +400,7 @@
   "deterministic_algorithms_strict": false,
   "seed_controlled": true,
   "known_reals": [
-    "month",
     "hour",
-    "dayofyear",
     "hour_sin",
     "hour_cos",
     "month_sin",
@@ -220,7 +417,10 @@
     "DD_sin",
     "DD_cos",
     "DPD",
-    "CLIM_ONI"
+    "CLIM_ONI",
+    "CLIM_MJO_PC1",
+    "CLIM_MJO_PC2",
+    "CLIM_MJO_AMP"
   ],
   "inference_method": "streaming forward; se conservan solo cuantiles del horizonte objetivo y agregados por horizonte"
 }

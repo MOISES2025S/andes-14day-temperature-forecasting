@@ -1,6 +1,6 @@
-# C17-ANDEAN — reproducibility package (v1.0.0)
+# C17-ANDEAN — reproducibility package (v2.0.0)
 
-Notebook: C17_ANDEAN_PIPELINE_v06_2_Q1.ipynb (Google Colab, NVIDIA T4).
+Notebook: C17_ANDEAN_PIPELINE_Vs02.ipynb (Google Colab, NVIDIA T4).
 Data: IGP Huayao automatic weather station, hourly, 2018–2025 (see Data availability).
 
 ## How to reproduce
@@ -15,4 +15,4 @@ Data: IGP Huayao automatic weather station, hourly, 2018–2025 (see Data availa
 - tft_implementation_audit_*.json, tft_audit_summary.json: TFT audits with explicit PASS/WARNING/FAIL status.
 - tft_short_lead_consolidated.csv, tft_short_lead_tests.csv: TFT trained at 336 h and at 24 h, leads 1/3/6/12/24 h,
   per seed and seed ensemble, with paired block-bootstrap CIs and Diebold–Mariano (HAC) tests.
-- CITATION.cff: citation metadata (cite the Zenodo version DOI of release v1.0.0).
+- CITATION.cff: citation metadata (cite the Zenodo version DOI of release v2.0.0).

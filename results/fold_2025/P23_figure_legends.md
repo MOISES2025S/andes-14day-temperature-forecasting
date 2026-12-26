@@ -1,4 +1,4 @@
-**Figure 1.** Methodological workflow of C17-ANDEAN: data audit, causal feature engineering, TRAIN-only climatology, purged temporal evaluation, equal-budget hyperparameter selection on the validation year, and multi-seed (4 seeds) point and probabilistic forecasting.
+**Figure 1.** Methodological workflow of C17-ANDEAN: data audit, causal feature engineering, climatology fitted on the training years (validation) and refitted on training+validation years (test), purged temporal evaluation, equal-budget hyperparameter selection on the validation year, and multi-seed (4 seeds) point and probabilistic forecasting.
 
 **Figure 2.** Purged temporal design: forecast origins and their +336 h targets are both contained in training (2018–2023), validation (2024) or independent test (2025) periods.
 
@@ -12,7 +12,7 @@
 
 **Figure 7.** Monthly mean absolute anomaly error on the 2025 test period by model (seed-ensemble forecasts, mean of four seeds).
 
-**Supplementary Figure S1.** RMSE of the TFT seed-ensemble median forecast as a function of lead time (1–336 h) on the test set, compared with temperature persistence, damped anomaly persistence (TRAIN β_h) and climatology; shaded band = ±1 SD of the individual-seed RMSE.
+**Supplementary Figure S1.** RMSE of the TFT seed-ensemble median forecast as a function of lead time (1–336 h) on the test set, compared with temperature persistence, damped anomaly persistence (β_h fitted on the training+validation years) and climatology; shaded band = ±1 SD of the individual-seed RMSE.
 
 **Supplementary Figure S2.** MSE skill score relative to climatology versus lead time on the test set; the lead time at which skill reaches zero defines the practical predictability horizon.
 

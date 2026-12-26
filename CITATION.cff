@@ -1,21 +1,22 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "C17-ANDEAN: leakage-controlled benchmark of machine and deep learning for 14-day hourly air-temperature anomaly forecasting (Huayao, central Peruvian Andes)"
-version: "v1.0.0"
-date-released: "2026-12-07"
+title: "C17-ANDEAN v2.0.0: code and results for Extended-Range (14-Day) Forecasting of Air-Temperature Anomalies from a Single Central Peruvian Andes Station: Machine Learning and Deep Learning Benchmarked Against Climatology"
+version: "v2.0.0"
+date-released: "2026-12-26"
 license: "MIT"
 type: software
+repository-code: "https://github.com/MOISES2025S/andes-14day-temperature-forecasting"
 authors:
   - family-names: "Evangelista Gamarra"
     given-names: "Moisés"
-    affiliation: "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Lima, Peru"
+    affiliation: "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Independencia, Peru"
     email: "mevangelistag@senati.pe"
   - family-names: "Laos Laura"
     given-names: "Xavier Antonio"
-    affiliation: "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Lima, Peru"
+    affiliation: "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Independencia, Peru"
   - family-names: "Chura Revilla"
     given-names: "Daniel Antony"
-    affiliation: "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Lima, Peru"
+    affiliation: "Program of Software Engineering with Artificial Intelligence, Servicio Nacional de Adiestramiento en Trabajo Industrial (SENATI), Independencia, Peru"
 keywords:
   - "air temperature forecasting"
   - "extended-range forecasting"

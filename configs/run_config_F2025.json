@@ -27,12 +27,14 @@
   "exclude_missing_targets": true,
   "excluded_calendar_features": [
     "day",
-    "dayofweek"
+    "dayofweek",
+    "dayofyear",
+    "month"
   ],
-  "code_version": "v1.0.0",
+  "code_version": "v2.0.0",
   "tft_short_horizon_check": true,
   "frost_threshold_c": 0.0,
-  "pipeline_version": "v06.2",
+  "pipeline_version": "Vs02",
   "tft_short_horizon_hours": 24,
   "tft_short_seeds": "ALL",
   "tft_short_check_all_folds": true,
@@ -68,6 +70,47 @@
     "90": [
       0.05,
       0.95
+    ]
+  },
+  "vs02": {
+    "refit_train_valid": true,
+    "refit_tft": true,
+    "oni_lag_months": 3,
+    "ridge_alphas": 15,
+    "hpo_boosting_trials": 25,
+    "hpo_inner_valid_years": 2,
+    "lstm_hpo_trials": 8,
+    "ablation_families": [
+      "Ridge",
+      "XGBoost",
+      "LightGBM",
+      "CatBoost",
+      "LSTM"
+    ],
+    "ablation_variants": [
+      "no_DPD",
+      "no_ONI",
+      "no_MJO",
+      "no_doy",
+      "raw_target"
+    ],
+    "tft_direct": true,
+    "daily_targets": true,
+    "frost_thresholds_c": [
+      0.0,
+      2.0,
+      3.0
+    ],
+    "block_sensitivity_hours": [
+      336,
+      720,
+      1440
+    ],
+    "lightgbm_cqr": true,
+    "s2s_comparison": true,
+    "sensitivity_seeds": [
+      42,
+      123
     ]
   },
   "run_hpo": true,

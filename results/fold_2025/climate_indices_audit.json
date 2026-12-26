@@ -1,0 +1,102 @@
+{
+  "enabled": true,
+  "sources": {
+    "ONI": {
+      "url": "https://www.cpc.ncep.noaa.gov/data/indices/oni.ascii.txt",
+      "file": "/content/drive/MyDrive/C-17-ANDEAN/data/climate_indices/oni.ascii.txt",
+      "status": "cache",
+      "sha256": "118c563331335c8649cdc2677e6be7ae89d1259d901345fcddbc2857af280f7f",
+      "file_modified_utc": "2026-11-30T15:00:16+00:00",
+      "coverage": [
+        "1950-01-01",
+        "2026-09-01"
+      ],
+      "availability_rule": "season centred on month m-3 for an origin in month m (ends at m-2); always released before the origin",
+      "vintage_note": "archived ERSSTv5 values (revised after first release), not real-time vintages",
+      "rows_missing_before_fill": 0,
+      "train_median_fill": -0.33
+    },
+    "MJO": {
+      "tried": [
+        {
+          "name": "BoM_RMM",
+          "url": "http://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt",
+          "file": "/content/drive/MyDrive/C-17-ANDEAN/data/climate_indices/rmm.74toRealtime.txt",
+          "status": "INSUFFICIENT_COVERAGE",
+          "coverage": [
+            "1974-06-01",
+            "2024-02-24"
+          ],
+          "sha256": "4e5757c7104ca3063a051bb6fa8f7ffd56e81a01bcc3b67c0fe4bf720761af11",
+          "error": "ValueError('INSUFFICIENT_COVERAGE: termina en 2024-02-24, se requiere hasta 2025-12-30 (fin de TEST)')",
+          "selected": false
+        },
+        {
+          "name": "PSL_ROMI",
+          "url": "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt",
+          "file": "/content/drive/MyDrive/C-17-ANDEAN/data/climate_indices/romi.cpcolr.1x.txt",
+          "status": "downloaded",
+          "coverage": [
+            "1991-01-01",
+            "2026-12-19"
+          ],
+          "sha256": "20d0314918c17570b9d4de05674596ec5a765c60e82a2a253db6a0916389045c",
+          "availability_rule": "daily value of day D-1 for an origin on day D",
+          "selected": true
+        }
+      ],
+      "selected": "PSL_ROMI"
+    }
+  },
+  "features": [
+    "CLIM_ONI",
+    "CLIM_MJO_PC1",
+    "CLIM_MJO_PC2",
+    "CLIM_MJO_AMP"
+  ],
+  "oni_lag_months": 3,
+  "download_utc": "2026-12-24T13:21:40.191858+00:00",
+  "train_summary": {
+    "CLIM_ONI": {
+      "count": 52584.0,
+      "mean": -0.1083,
+      "std": 0.7004,
+      "min": -1.11,
+      "25%": -0.74,
+      "50%": -0.33,
+      "75%": 0.52,
+      "max": 1.5
+    },
+    "CLIM_MJO_PC1": {
+      "count": 52584.0,
+      "mean": 0.0104,
+      "std": 0.9231,
+      "min": -2.8593,
+      "25%": -0.6314,
+      "50%": -0.0093,
+      "75%": 0.6548,
+      "max": 2.7843
+    },
+    "CLIM_MJO_PC2": {
+      "count": 52584.0,
+      "mean": -0.0104,
+      "std": 0.8408,
+      "min": -3.4912,
+      "25%": -0.5402,
+      "50%": 0.0249,
+      "75%": 0.5787,
+      "max": 2.2199
+    },
+    "CLIM_MJO_AMP": {
+      "count": 52584.0,
+      "mean": 1.1054,
+      "std": 0.5809,
+      "min": 0.0406,
+      "25%": 0.6855,
+      "50%": 1.0326,
+      "75%": 1.4228,
+      "max": 3.817
+    }
+  },
+  "processed_parquet_sha256": "25e2e967b99160f58be77fe62f326c3fe7e9e4d1b09cd7867fbb37ff59fe5d11"
+}

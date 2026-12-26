@@ -1,7 +1,8 @@
 family,config_id,rule,params
-Ridge,0,min_valid_RMSE_anomaly,"{""alpha"": 1.0}"
-XGBoost,3,min_valid_RMSE_anomaly,"{""colsample_bytree"": 0.7, ""learning_rate"": 0.05, ""max_depth"": 3, ""min_child_weight"": 20, ""reg_lambda"": 1.0, ""subsample"": 0.7}"
-LightGBM,2,min_valid_RMSE_anomaly,"{""colsample_bytree"": 0.7, ""learning_rate"": 0.02, ""min_child_samples"": 100, ""num_leaves"": 63, ""reg_lambda"": 10.0, ""subsample"": 0.85}"
-CatBoost,0,min_valid_RMSE_anomaly,"{""depth"": 7, ""l2_leaf_reg"": 3.0, ""learning_rate"": 0.035}"
+Ridge,0,min_valid_RMSE_anomaly,"{""alpha"": 0.01}"
+XGBoost,22,min_valid_RMSE_anomaly,"{""colsample_bytree"": 0.93656532409347, ""learning_rate"": 0.031235748883008896, ""max_depth"": 3, ""min_child_weight"": 46, ""reg_lambda"": 0.2202801222564123, ""subsample"": 0.8048728346802541}"
+LightGBM,15,min_valid_RMSE_anomaly,"{""colsample_bytree"": 0.8216647850167564, ""learning_rate"": 0.05069625339465916, ""min_child_samples"": 121, ""num_leaves"": 7, ""reg_lambda"": 0.5839164506316475, ""subsample"": 0.8876937314155124}"
+CatBoost,13,min_valid_RMSE_anomaly,"{""depth"": 9, ""l2_leaf_reg"": 2.398992274638968, ""learning_rate"": 0.060643042659957166}"
+LightGBM_Q,-1,min VALID pinball per quantile among LGBMQ_VARIANTS,"{""colsample_bytree"": 0.8216647850167564, ""learning_rate"": 0.05069625339465916, ""min_child_samples"": 121, ""num_leaves"": 7, ""reg_lambda"": 0.5839164506316475, ""subsample"": 0.8876937314155124}"
 LSTM,0,min_valid_RMSE_anomaly,"{""dropout"": 0.15, ""hidden"": 48, ""lr"": 0.001, ""weight_decay"": 1e-05}"
-TFT,0,min_valid_RMSE_anomaly,"{""attention_head_size"": 4, ""dropout"": 0.1, ""hidden_continuous_size"": 8, ""hidden_size"": 16, ""learning_rate"": 0.001}"
+TFT,3,min_valid_RMSE_anomaly,"{""attention_head_size"": 2, ""dropout"": 0.2, ""hidden_continuous_size"": 8, ""hidden_size"": 8, ""learning_rate"": 0.001}"

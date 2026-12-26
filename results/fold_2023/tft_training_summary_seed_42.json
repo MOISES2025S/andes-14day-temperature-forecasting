@@ -1,14 +1,14 @@
 {
   "model": "TFT",
-  "pipeline_version": "v06.2",
+  "pipeline_version": "Vs02",
   "seed": 42,
-  "selected_config_id": 0,
+  "selected_config_id": 1,
   "params": {
     "hidden_size": 16,
     "hidden_continuous_size": 8,
     "attention_head_size": 4,
-    "dropout": 0.1,
-    "learning_rate": 0.001
+    "dropout": 0.3,
+    "learning_rate": 0.0003
   },
   "loss": "QuantileLoss",
   "quantiles": [
@@ -29,50 +29,152 @@
     "patience": 2,
     "train_window_fraction": 0.25
   },
-  "n_parameters": 35887,
-  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2023_20261207_194247_813326/models/TFT_seed_42/TFT_seed_42-epoch=01-val_loss=0.9084.ckpt",
-  "best_val_quantile_loss": 0.9083519577980042,
-  "fit_seconds": 274.0814016840013,
-  "epochs_ran": 4,
-  "global_step": 536,
+  "n_parameters": 35112,
+  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2023_20261225_130314_173635_vs02/models/TFT_seed_42/TFT_seed_42-epoch=05-val_loss=0.9165.ckpt",
+  "best_val_quantile_loss": 0.9165423512458801,
+  "fit_seconds": 441.210655933,
+  "epochs_ran": 7,
+  "global_step": 938,
   "epochs": [
     {
       "tag": "seed_42",
       "epoch": 0,
-      "seconds": 68.6,
+      "seconds": 62.94,
       "train_loss": null,
-      "val_loss": 0.9310551881790161,
-      "ram_available_gb": 7.853
+      "val_loss": 0.9539044499397278,
+      "ram_available_gb": 7.209
     },
     {
       "tag": "seed_42",
       "epoch": 1,
-      "seconds": 68.03,
-      "train_loss": 0.9855390191078186,
-      "val_loss": 0.9083519577980042,
-      "ram_available_gb": 7.833
+      "seconds": 62.82,
+      "train_loss": 1.1847766637802124,
+      "val_loss": 0.9461581707000732,
+      "ram_available_gb": 7.195
     },
     {
       "tag": "seed_42",
       "epoch": 2,
-      "seconds": 67.9,
-      "train_loss": 0.8692551255226135,
-      "val_loss": 0.913871705532074,
-      "ram_available_gb": 7.829
+      "seconds": 62.78,
+      "train_loss": 0.8948354125022888,
+      "val_loss": 0.9254347085952759,
+      "ram_available_gb": 7.206
     },
     {
       "tag": "seed_42",
       "epoch": 3,
-      "seconds": 68.02,
-      "train_loss": 0.8560308218002319,
-      "val_loss": 0.9203248620033264,
-      "ram_available_gb": 7.842
+      "seconds": 62.49,
+      "train_loss": 0.8843632936477661,
+      "val_loss": 0.9242174029350281,
+      "ram_available_gb": 7.201
+    },
+    {
+      "tag": "seed_42",
+      "epoch": 4,
+      "seconds": 62.7,
+      "train_loss": 0.8718792796134949,
+      "val_loss": 0.9198433756828308,
+      "ram_available_gb": 7.2
+    },
+    {
+      "tag": "seed_42",
+      "epoch": 5,
+      "seconds": 62.62,
+      "train_loss": 0.861290454864502,
+      "val_loss": 0.9165423512458801,
+      "ram_available_gb": 7.196
+    },
+    {
+      "tag": "seed_42",
+      "epoch": 6,
+      "seconds": 62.48,
+      "train_loss": 0.8569049835205078,
+      "val_loss": 0.9166507124900818,
+      "ram_available_gb": 7.2
     }
   ],
   "throughput_probe": null,
-  "gpu_peak_memory_gb": 1.45,
+  "gpu_peak_memory_gb": 1.4489,
   "reused_marker": false,
   "reused_from_hpo_trial": false,
+  "refit_train_valid": true,
+  "refit_info": {
+    "tag": "refit_seed_42",
+    "seed": 42,
+    "params": {
+      "hidden_size": 16,
+      "hidden_continuous_size": 8,
+      "attention_head_size": 4,
+      "dropout": 0.3,
+      "learning_rate": 0.0003
+    },
+    "fidelity": {
+      "max_epochs": 6,
+      "patience": 11,
+      "train_window_fraction": 0.25,
+      "checkpoint": "last"
+    },
+    "n_parameters": 35112,
+    "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2023_20261225_130314_173635_vs02/models/TFT_refit_seed_42/last.ckpt",
+    "best_val_quantile_loss": 0.8651069402694702,
+    "fit_seconds": 443.6540406619997,
+    "epochs_ran": 6,
+    "global_step": 1008,
+    "epochs": [
+      {
+        "tag": "refit_seed_42",
+        "epoch": 0,
+        "seconds": 73.71,
+        "train_loss": null,
+        "val_loss": 0.9299276471138,
+        "ram_available_gb": 7.297
+      },
+      {
+        "tag": "refit_seed_42",
+        "epoch": 1,
+        "seconds": 73.62,
+        "train_loss": 1.1399991512298584,
+        "val_loss": 0.9095476865768433,
+        "ram_available_gb": 7.281
+      },
+      {
+        "tag": "refit_seed_42",
+        "epoch": 2,
+        "seconds": 73.61,
+        "train_loss": 0.8991250395774841,
+        "val_loss": 0.8852558135986328,
+        "ram_available_gb": 7.281
+      },
+      {
+        "tag": "refit_seed_42",
+        "epoch": 3,
+        "seconds": 73.4,
+        "train_loss": 0.8817388415336609,
+        "val_loss": 0.874793529510498,
+        "ram_available_gb": 7.266
+      },
+      {
+        "tag": "refit_seed_42",
+        "epoch": 4,
+        "seconds": 73.19,
+        "train_loss": 0.8707478642463684,
+        "val_loss": 0.8685393333435059,
+        "ram_available_gb": 7.264
+      },
+      {
+        "tag": "refit_seed_42",
+        "epoch": 5,
+        "seconds": 73.2,
+        "train_loss": 0.8629838228225708,
+        "val_loss": 0.8651069402694702,
+        "ram_available_gb": 7.272
+      }
+    ],
+    "throughput_probe": null,
+    "gpu_peak_memory_gb": 1.4489,
+    "reused_marker": false
+  },
+  "fit_seconds_total": 884.8646965949997,
   "alignment": {
     "VALID": {
       "n_origins": 8256,
@@ -102,30 +204,30 @@
         "share_within_1e-6": 1.0
       },
       "windows_excluded_missing_target": 6,
-      "decoder_target_vs_TT_anomaly_max_abs_diff": 2.3819644834333076e-07
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 2.3813456984100867e-07
     }
   },
   "inference": {
     "VALID": {
       "batches": 33,
       "batch_size": 256,
-      "seconds": 25.855,
-      "min_ram_available_gb": 7.839
+      "seconds": 23.99,
+      "min_ram_available_gb": 7.244
     },
     "TEST": {
       "batches": 33,
       "batch_size": 256,
-      "seconds": 26.587,
-      "min_ram_available_gb": 7.812
+      "seconds": 24.275,
+      "min_ram_available_gb": 7.338
     }
   },
   "implementation_audit": {
     "tag": "H336_seed_42",
-    "split": "TEST",
+    "split": "VALID",
     "fold_test_year": 2023,
     "seed": 42,
-    "pipeline_version": "v06.2",
-    "created_utc": "2026-12-07T20:06:12.664813+00:00",
+    "pipeline_version": "Vs02",
+    "created_utc": "2026-12-25T13:46:26.734923+00:00",
     "horizon_hours": 336,
     "hourly_grid_ok": true,
     "hourly_grid_breaks": 0,
@@ -142,8 +244,8 @@
     "loss_ok": true,
     "train_groups": {
       "HUAYAO": {
-        "mean": -0.002736497745374254,
-        "std": 1.9758407950372872,
+        "mean": -3.183978959970312e-05,
+        "std": 1.9759069360498753,
         "n": 34896
       }
     },
@@ -151,10 +253,10 @@
     "normalizer_per_group": [
       {
         "group": "HUAYAO",
-        "center": -0.0027364976704120636,
-        "scale": 1.9768173694610596,
-        "train_mean": -0.002736497745374254,
-        "train_std": 1.9758407950372872,
+        "center": -3.183983062626794e-05,
+        "scale": 1.9768835306167603,
+        "train_mean": -3.183978959970312e-05,
+        "train_std": 1.9759069360498753,
         "ok": true
       }
     ],
@@ -162,37 +264,118 @@
     "output_transformer_matches_dataset": true,
     "batches_used": 8,
     "windows_used": 2048,
-    "decoder_alignment_max_abs_diff": 2.3819644834333076e-07,
+    "decoder_alignment_max_abs_diff": 2.3268533588804985e-07,
     "target_scale_max_rel_dev": 0.0004942417144775391,
-    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3819644834333076e-07,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3268533588804985e-07,
     "encoder_roundtrip_max_abs_diff": 2.384185791015625e-07,
-    "inverse_transform_probe_max_abs_diff": 7.078051567077637e-08,
-    "RMSE_lead1_base": 1.7298651800557638,
-    "RMSE_lead1_perm_target": 1.7275255388271007,
-    "RMSE_lead1_perm_unknown": 1.7233111653347584,
-    "RMSE_lead3_base": 1.7268923231671391,
-    "RMSE_lead3_perm_target": 1.7262755956290656,
-    "RMSE_lead3_perm_unknown": 1.7229643350779433,
-    "RMSE_lead6_base": 1.7255759783937217,
-    "RMSE_lead6_perm_target": 1.7254378268517432,
-    "RMSE_lead6_perm_unknown": 1.7234872815340272,
-    "RMSE_lead12_base": 1.7243919686142297,
-    "RMSE_lead12_perm_target": 1.7243036336187851,
-    "RMSE_lead12_perm_unknown": 1.7233359622499798,
-    "RMSE_lead24_base": 1.7247253413104529,
-    "RMSE_lead24_perm_target": 1.7245334344377001,
-    "RMSE_lead24_perm_unknown": 1.7228447893839542,
-    "RMSE_lead168_base": 1.7537225311780646,
-    "RMSE_lead168_perm_target": 1.7537668379381477,
-    "RMSE_lead168_perm_unknown": 1.7539978071237847,
-    "RMSE_lead336_base": 1.7411142823886496,
-    "RMSE_lead336_perm_target": 1.740997690849396,
-    "RMSE_lead336_perm_unknown": 1.7422998738507072,
-    "lead1_RMSE_ratio_perm_target_over_base": 0.9986475008251292,
-    "mean_abs_change_lead1_when_target_permuted": 0.004556536439395131,
+    "inverse_transform_probe_max_abs_diff": 1.082589733414352e-07,
+    "RMSE_lead1_base": 1.7884909949182288,
+    "RMSE_lead1_perm_target": 1.7983958789081802,
+    "RMSE_lead1_perm_unknown": 1.809767842212097,
+    "RMSE_lead3_base": 1.786815261573877,
+    "RMSE_lead3_perm_target": 1.7974542370748776,
+    "RMSE_lead3_perm_unknown": 1.8078498002240078,
+    "RMSE_lead6_base": 1.783087211735949,
+    "RMSE_lead6_perm_target": 1.7918367602310095,
+    "RMSE_lead6_perm_unknown": 1.7979491818745013,
+    "RMSE_lead12_base": 1.7854855215622607,
+    "RMSE_lead12_perm_target": 1.7900061005706347,
+    "RMSE_lead12_perm_unknown": 1.7975152784888,
+    "RMSE_lead24_base": 1.7610843924779824,
+    "RMSE_lead24_perm_target": 1.7620479003428777,
+    "RMSE_lead24_perm_unknown": 1.7742449250595986,
+    "RMSE_lead168_base": 1.7241630138990265,
+    "RMSE_lead168_perm_target": 1.7219987067656326,
+    "RMSE_lead168_perm_unknown": 1.7339067146846419,
+    "RMSE_lead336_base": 1.7220782403619563,
+    "RMSE_lead336_perm_target": 1.7180583174074022,
+    "RMSE_lead336_perm_unknown": 1.7285687770034794,
+    "lead1_RMSE_ratio_perm_target_over_base": 1.0055381234896317,
+    "mean_abs_change_lead1_when_target_permuted": 0.09194690622561552,
     "uses_recent_target_information": false,
-    "pred_median_lead1_sd": 0.16226783202014375,
-    "target_lead1_sd": 1.7304688734941234,
+    "pred_median_lead1_sd": 0.33154336077993246,
+    "target_lead1_sd": 1.77744170164952,
+    "critical_failures": [],
+    "warnings": [
+      "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
+    ],
+    "status": "WARNING",
+    "methodologically_validated": true
+  },
+  "implementation_audit_refit": {
+    "tag": "H336_refit_seed_42",
+    "split": "TEST",
+    "fold_test_year": 2023,
+    "seed": 42,
+    "pipeline_version": "Vs02",
+    "created_utc": "2026-12-25T13:54:58.847183+00:00",
+    "horizon_hours": 336,
+    "hourly_grid_ok": true,
+    "hourly_grid_breaks": 0,
+    "loss_class": "QuantileLoss",
+    "loss_quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "loss_ok": true,
+    "train_groups": {
+      "HUAYAO": {
+        "mean": 0.006457904525316529,
+        "std": 1.998584469495168,
+        "n": 43656
+      }
+    },
+    "normalizer_class": "GroupNormalizer",
+    "normalizer_per_group": [
+      {
+        "group": "HUAYAO",
+        "center": 0.006457904353737831,
+        "scale": 1.999561071395874,
+        "train_mean": 0.006457904525316529,
+        "train_std": 1.998584469495168,
+        "ok": true
+      }
+    ],
+    "output_transformer_class": "GroupNormalizer",
+    "output_transformer_matches_dataset": true,
+    "batches_used": 8,
+    "windows_used": 2048,
+    "decoder_alignment_max_abs_diff": 2.357883879255951e-07,
+    "target_scale_max_rel_dev": 0.0004886388778686523,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.357883879255951e-07,
+    "encoder_roundtrip_max_abs_diff": 5.960464477539063e-08,
+    "inverse_transform_probe_max_abs_diff": 9.872019290924072e-08,
+    "RMSE_lead1_base": 1.7885290028609844,
+    "RMSE_lead1_perm_target": 1.782670194966831,
+    "RMSE_lead1_perm_unknown": 1.7665642959149932,
+    "RMSE_lead3_base": 1.7851801237279028,
+    "RMSE_lead3_perm_target": 1.7788362357073144,
+    "RMSE_lead3_perm_unknown": 1.7680641365579328,
+    "RMSE_lead6_base": 1.7881238974514213,
+    "RMSE_lead6_perm_target": 1.7794088286736318,
+    "RMSE_lead6_perm_unknown": 1.7673050423577148,
+    "RMSE_lead12_base": 1.7925099676592324,
+    "RMSE_lead12_perm_target": 1.7855534636873867,
+    "RMSE_lead12_perm_unknown": 1.7706383446235372,
+    "RMSE_lead24_base": 1.7946120135930286,
+    "RMSE_lead24_perm_target": 1.7853291750139009,
+    "RMSE_lead24_perm_unknown": 1.7756587898204887,
+    "RMSE_lead168_base": 1.81694903069276,
+    "RMSE_lead168_perm_target": 1.8054433344485525,
+    "RMSE_lead168_perm_unknown": 1.7721130274461054,
+    "RMSE_lead336_base": 1.8041695929408006,
+    "RMSE_lead336_perm_target": 1.7854239636488498,
+    "RMSE_lead336_perm_unknown": 1.773688127593556,
+    "lead1_RMSE_ratio_perm_target_over_base": 0.9967242309826783,
+    "mean_abs_change_lead1_when_target_permuted": 0.0709755166674313,
+    "uses_recent_target_information": false,
+    "pred_median_lead1_sd": 0.400278264621845,
+    "target_lead1_sd": 1.717552005647807,
     "critical_failures": [],
     "warnings": [
       "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
@@ -209,9 +392,7 @@
   "deterministic_algorithms_strict": false,
   "seed_controlled": true,
   "known_reals": [
-    "month",
     "hour",
-    "dayofyear",
     "hour_sin",
     "hour_cos",
     "month_sin",
@@ -228,7 +409,10 @@
     "DD_sin",
     "DD_cos",
     "DPD",
-    "CLIM_ONI"
+    "CLIM_ONI",
+    "CLIM_MJO_PC1",
+    "CLIM_MJO_PC2",
+    "CLIM_MJO_AMP"
   ],
   "inference_method": "streaming forward; se conservan solo cuantiles del horizonte objetivo y agregados por horizonte"
 }

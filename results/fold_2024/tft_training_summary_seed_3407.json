@@ -1,13 +1,13 @@
 {
   "model": "TFT",
-  "pipeline_version": "v06.2",
+  "pipeline_version": "Vs02",
   "seed": 3407,
-  "selected_config_id": 0,
+  "selected_config_id": 3,
   "params": {
-    "hidden_size": 16,
+    "hidden_size": 8,
     "hidden_continuous_size": 8,
-    "attention_head_size": 4,
-    "dropout": 0.1,
+    "attention_head_size": 2,
+    "dropout": 0.2,
     "learning_rate": 0.001
   },
   "loss": "QuantileLoss",
@@ -29,42 +29,96 @@
     "patience": 2,
     "train_window_fraction": 0.25
   },
-  "n_parameters": 35887,
-  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2024_20261207_165711_771560/models/TFT_seed_3407/TFT_seed_3407-epoch=00-val_loss=0.9147.ckpt",
-  "best_val_quantile_loss": 0.9146780967712402,
-  "fit_seconds": 239.86626056000023,
-  "epochs_ran": 3,
-  "global_step": 504,
+  "n_parameters": 16520,
+  "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2024_20261224_160008_706215/models/TFT_seed_3407/TFT_seed_3407-epoch=01-val_loss=0.9015.ckpt",
+  "best_val_quantile_loss": 0.9014540314674377,
+  "fit_seconds": 150.23296300899892,
+  "epochs_ran": 4,
+  "global_step": 672,
   "epochs": [
     {
       "tag": "seed_3407",
       "epoch": 0,
-      "seconds": 79.73,
+      "seconds": 37.52,
       "train_loss": null,
-      "val_loss": 0.9146780967712402,
-      "ram_available_gb": 7.163
+      "val_loss": 0.9212718605995178,
+      "ram_available_gb": 6.394
     },
     {
       "tag": "seed_3407",
       "epoch": 1,
-      "seconds": 79.31,
-      "train_loss": 0.9176605939865112,
-      "val_loss": 0.9169635772705078,
-      "ram_available_gb": 7.151
+      "seconds": 38.22,
+      "train_loss": 1.086897850036621,
+      "val_loss": 0.9014540314674377,
+      "ram_available_gb": 6.364
     },
     {
       "tag": "seed_3407",
       "epoch": 2,
-      "seconds": 79.63,
-      "train_loss": 0.8699365258216858,
-      "val_loss": 0.9288515448570251,
-      "ram_available_gb": 7.13
+      "seconds": 36.75,
+      "train_loss": 0.8880353569984436,
+      "val_loss": 0.9026422500610352,
+      "ram_available_gb": 6.368
+    },
+    {
+      "tag": "seed_3407",
+      "epoch": 3,
+      "seconds": 36.36,
+      "train_loss": 0.8669331073760986,
+      "val_loss": 0.921386182308197,
+      "ram_available_gb": 6.365
     }
   ],
   "throughput_probe": null,
-  "gpu_peak_memory_gb": 1.4501,
+  "gpu_peak_memory_gb": 0.7743,
   "reused_marker": false,
   "reused_from_hpo_trial": false,
+  "refit_train_valid": true,
+  "refit_info": {
+    "tag": "refit_seed_3407",
+    "seed": 3407,
+    "params": {
+      "hidden_size": 8,
+      "hidden_continuous_size": 8,
+      "attention_head_size": 2,
+      "dropout": 0.2,
+      "learning_rate": 0.001
+    },
+    "fidelity": {
+      "max_epochs": 2,
+      "patience": 7,
+      "train_window_fraction": 0.25,
+      "checkpoint": "last"
+    },
+    "n_parameters": 16520,
+    "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2024_20261224_160008_706215/models/TFT_refit_seed_3407/last.ckpt",
+    "best_val_quantile_loss": 0.8522428274154663,
+    "fit_seconds": 87.79697961300008,
+    "epochs_ran": 2,
+    "global_step": 404,
+    "epochs": [
+      {
+        "tag": "refit_seed_3407",
+        "epoch": 0,
+        "seconds": 43.75,
+        "train_loss": null,
+        "val_loss": 0.8918353915214539,
+        "ram_available_gb": 6.392
+      },
+      {
+        "tag": "refit_seed_3407",
+        "epoch": 1,
+        "seconds": 42.73,
+        "train_loss": 1.0567923784255981,
+        "val_loss": 0.8522428274154663,
+        "ram_available_gb": 6.359
+      }
+    ],
+    "throughput_probe": null,
+    "gpu_peak_memory_gb": 0.7743,
+    "reused_marker": false
+  },
+  "fit_seconds_total": 238.029942621999,
   "alignment": {
     "VALID": {
       "n_origins": 8250,
@@ -94,30 +148,30 @@
         "share_within_1e-6": 1.0
       },
       "windows_excluded_missing_target": 71,
-      "decoder_target_vs_TT_anomaly_max_abs_diff": 3.7352701731663274e-07
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 4.7597359120743477e-07
     }
   },
   "inference": {
     "VALID": {
       "batches": 33,
       "batch_size": 256,
-      "seconds": 25.936,
-      "min_ram_available_gb": 7.294
+      "seconds": 8.936,
+      "min_ram_available_gb": 6.556
     },
     "TEST": {
       "batches": 33,
       "batch_size": 256,
-      "seconds": 26.711,
-      "min_ram_available_gb": 7.289
+      "seconds": 9.973,
+      "min_ram_available_gb": 6.553
     }
   },
   "implementation_audit": {
     "tag": "H336_seed_3407",
-    "split": "TEST",
+    "split": "VALID",
     "fold_test_year": 2024,
     "seed": 3407,
-    "pipeline_version": "v06.2",
-    "created_utc": "2026-12-07T17:38:30.266833+00:00",
+    "pipeline_version": "Vs02",
+    "created_utc": "2026-12-24T16:59:03.070695+00:00",
     "horizon_hours": 336,
     "hourly_grid_ok": true,
     "hourly_grid_breaks": 0,
@@ -134,8 +188,8 @@
     "loss_ok": true,
     "train_groups": {
       "HUAYAO": {
-        "mean": 0.003999580229891123,
-        "std": 1.9985497824975327,
+        "mean": 0.006491201208475777,
+        "std": 1.9985835465752828,
         "n": 43656
       }
     },
@@ -143,10 +197,10 @@
     "normalizer_per_group": [
       {
         "group": "HUAYAO",
-        "center": 0.003999580163508654,
-        "scale": 1.9995263814926147,
-        "train_mean": 0.003999580229891123,
-        "train_std": 1.9985497824975327,
+        "center": 0.006491200532764196,
+        "scale": 1.9995601177215576,
+        "train_mean": 0.006491201208475777,
+        "train_std": 1.9985835465752828,
         "ok": true
       }
     ],
@@ -154,37 +208,118 @@
     "output_transformer_matches_dataset": true,
     "batches_used": 8,
     "windows_used": 2048,
-    "decoder_alignment_max_abs_diff": 2.3579849717236812e-07,
+    "decoder_alignment_max_abs_diff": 2.357883879255951e-07,
     "target_scale_max_rel_dev": 0.0004886388778686523,
-    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3579849717236812e-07,
-    "encoder_roundtrip_max_abs_diff": 5.960464477539063e-08,
-    "inverse_transform_probe_max_abs_diff": 1.0849907994270325e-07,
-    "RMSE_lead1_base": 1.7376132079890794,
-    "RMSE_lead1_perm_target": 1.733613689185334,
-    "RMSE_lead1_perm_unknown": 1.7314135599618183,
-    "RMSE_lead3_base": 1.7281879149849895,
-    "RMSE_lead3_perm_target": 1.7284355865439878,
-    "RMSE_lead3_perm_unknown": 1.7266422513826563,
-    "RMSE_lead6_base": 1.7258077182835936,
-    "RMSE_lead6_perm_target": 1.726935745584254,
-    "RMSE_lead6_perm_unknown": 1.7239664546641664,
-    "RMSE_lead12_base": 1.7341557741506795,
-    "RMSE_lead12_perm_target": 1.7342548801823874,
-    "RMSE_lead12_perm_unknown": 1.731919382943046,
-    "RMSE_lead24_base": 1.7336465966778225,
-    "RMSE_lead24_perm_target": 1.7336025457889,
-    "RMSE_lead24_perm_unknown": 1.7306049863048834,
-    "RMSE_lead168_base": 1.7388221572715123,
-    "RMSE_lead168_perm_target": 1.7408214480826723,
-    "RMSE_lead168_perm_unknown": 1.7362275266897245,
-    "RMSE_lead336_base": 1.7549188816998988,
-    "RMSE_lead336_perm_target": 1.7580203720330916,
-    "RMSE_lead336_perm_unknown": 1.7526971578196624,
-    "lead1_RMSE_ratio_perm_target_over_base": 0.9976982686449685,
-    "mean_abs_change_lead1_when_target_permuted": 0.019548605419572596,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.357883879255951e-07,
+    "encoder_roundtrip_max_abs_diff": 1.1920928955078125e-07,
+    "inverse_transform_probe_max_abs_diff": 1.6298145055770874e-08,
+    "RMSE_lead1_base": 1.7130902710914044,
+    "RMSE_lead1_perm_target": 1.7210767025849307,
+    "RMSE_lead1_perm_unknown": 1.7148284401693872,
+    "RMSE_lead3_base": 1.71512325906711,
+    "RMSE_lead3_perm_target": 1.7203584912835355,
+    "RMSE_lead3_perm_unknown": 1.7172267150595317,
+    "RMSE_lead6_base": 1.714394360194125,
+    "RMSE_lead6_perm_target": 1.7187070633208894,
+    "RMSE_lead6_perm_unknown": 1.7197735698780023,
+    "RMSE_lead12_base": 1.7144784400506903,
+    "RMSE_lead12_perm_target": 1.7192704232206382,
+    "RMSE_lead12_perm_unknown": 1.7223365896749445,
+    "RMSE_lead24_base": 1.7177616211336384,
+    "RMSE_lead24_perm_target": 1.722748541445064,
+    "RMSE_lead24_perm_unknown": 1.7216757831088685,
+    "RMSE_lead168_base": 1.7701918452131906,
+    "RMSE_lead168_perm_target": 1.7669111941352993,
+    "RMSE_lead168_perm_unknown": 1.7710765449156267,
+    "RMSE_lead336_base": 1.7792896277395722,
+    "RMSE_lead336_perm_target": 1.7792697429106037,
+    "RMSE_lead336_perm_unknown": 1.7769500716037046,
+    "lead1_RMSE_ratio_perm_target_over_base": 1.0046620027142166,
+    "mean_abs_change_lead1_when_target_permuted": 0.0252233992280253,
     "uses_recent_target_information": false,
-    "pred_median_lead1_sd": 0.1839390497717269,
-    "target_lead1_sd": 1.6106905919839003,
+    "pred_median_lead1_sd": 0.21462889224723744,
+    "target_lead1_sd": 1.717552005647807,
+    "critical_failures": [],
+    "warnings": [
+      "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
+    ],
+    "status": "WARNING",
+    "methodologically_validated": true
+  },
+  "implementation_audit_refit": {
+    "tag": "H336_refit_seed_3407",
+    "split": "TEST",
+    "fold_test_year": 2024,
+    "seed": 3407,
+    "pipeline_version": "Vs02",
+    "created_utc": "2026-12-24T17:00:59.656604+00:00",
+    "horizon_hours": 336,
+    "hourly_grid_ok": true,
+    "hourly_grid_breaks": 0,
+    "loss_class": "QuantileLoss",
+    "loss_quantiles": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      0.95
+    ],
+    "loss_ok": true,
+    "train_groups": {
+      "HUAYAO": {
+        "mean": 0.001174956721730738,
+        "std": 2.0014161680859104,
+        "n": 52416
+      }
+    },
+    "normalizer_class": "GroupNormalizer",
+    "normalizer_per_group": [
+      {
+        "group": "HUAYAO",
+        "center": 0.0011749569093808532,
+        "scale": 2.0023927688598633,
+        "train_mean": 0.001174956721730738,
+        "train_std": 2.0014161680859104,
+        "ok": true
+      }
+    ],
+    "output_transformer_class": "GroupNormalizer",
+    "output_transformer_matches_dataset": true,
+    "batches_used": 8,
+    "windows_used": 2048,
+    "decoder_alignment_max_abs_diff": 2.3566868279090158e-07,
+    "target_scale_max_rel_dev": 0.00048792362213134766,
+    "encoder_target_vs_TT_anomaly_max_abs_diff": 2.3566868279090158e-07,
+    "encoder_roundtrip_max_abs_diff": 1.1920928955078125e-07,
+    "inverse_transform_probe_max_abs_diff": 3.015156835317612e-08,
+    "RMSE_lead1_base": 1.7283463114666409,
+    "RMSE_lead1_perm_target": 1.72398268655849,
+    "RMSE_lead1_perm_unknown": 1.7200018405180237,
+    "RMSE_lead3_base": 1.7237360311696726,
+    "RMSE_lead3_perm_target": 1.7197459916711717,
+    "RMSE_lead3_perm_unknown": 1.7159041945054585,
+    "RMSE_lead6_base": 1.7267670805802056,
+    "RMSE_lead6_perm_target": 1.723486958308045,
+    "RMSE_lead6_perm_unknown": 1.7215705749530907,
+    "RMSE_lead12_base": 1.7370216239088148,
+    "RMSE_lead12_perm_target": 1.7335780262171518,
+    "RMSE_lead12_perm_unknown": 1.728180961448342,
+    "RMSE_lead24_base": 1.7307864871608158,
+    "RMSE_lead24_perm_target": 1.7271306530884627,
+    "RMSE_lead24_perm_unknown": 1.7278646400106867,
+    "RMSE_lead168_base": 1.7315572578342338,
+    "RMSE_lead168_perm_target": 1.7280943681684129,
+    "RMSE_lead168_perm_unknown": 1.7275685974933257,
+    "RMSE_lead336_base": 1.755749913081223,
+    "RMSE_lead336_perm_target": 1.7568062355140788,
+    "RMSE_lead336_perm_unknown": 1.7530460454739505,
+    "lead1_RMSE_ratio_perm_target_over_base": 0.9974752600915681,
+    "mean_abs_change_lead1_when_target_permuted": 0.019460506160555724,
+    "uses_recent_target_information": false,
+    "pred_median_lead1_sd": 0.14606006635281055,
+    "target_lead1_sd": 1.6091914124315245,
     "critical_failures": [],
     "warnings": [
       "El RMSE a 1 h no empeora al permutar el objetivo observado: el modelo no aprovecha el estado reciente (hallazgo sustantivo; no es un error de implementación)."
@@ -201,9 +336,7 @@
   "deterministic_algorithms_strict": false,
   "seed_controlled": true,
   "known_reals": [
-    "month",
     "hour",
-    "dayofyear",
     "hour_sin",
     "hour_cos",
     "month_sin",
@@ -220,7 +353,10 @@
     "DD_sin",
     "DD_cos",
     "DPD",
-    "CLIM_ONI"
+    "CLIM_ONI",
+    "CLIM_MJO_PC1",
+    "CLIM_MJO_PC2",
+    "CLIM_MJO_AMP"
   ],
   "inference_method": "streaming forward; se conservan solo cuantiles del horizonte objetivo y agregados por horizonte"
 }

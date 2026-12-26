@@ -1,0 +1,225 @@
+{
+  "model": "TFT_direct",
+  "seed": 3407,
+  "params": {
+    "hidden_size": 16,
+    "hidden_continuous_size": 8,
+    "attention_head_size": 4,
+    "dropout": 0.3,
+    "learning_rate": 0.0003
+  },
+  "decoder_hours": 24,
+  "leads": [
+    313,
+    336
+  ],
+  "selection": {
+    "tag": "direct_seed_3407",
+    "seed": 3407,
+    "params": {
+      "hidden_size": 16,
+      "hidden_continuous_size": 8,
+      "attention_head_size": 4,
+      "dropout": 0.3,
+      "learning_rate": 0.0003
+    },
+    "fidelity": {
+      "max_epochs": 7,
+      "patience": 2,
+      "train_window_fraction": 0.25
+    },
+    "n_parameters": 35112,
+    "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2023_20261225_130314_173635_vs02/models/TFT_direct_seed_3407/TFT_direct_seed_3407-epoch=04-val_loss=0.9371.ckpt",
+    "best_val_quantile_loss": 0.9371284246444702,
+    "fit_seconds": 257.5433405519998,
+    "epochs_ran": 7,
+    "global_step": 938,
+    "epochs": [
+      {
+        "tag": "direct_seed_3407",
+        "epoch": 0,
+        "seconds": 36.56,
+        "train_loss": null,
+        "val_loss": 0.9812625646591187,
+        "ram_available_gb": 7.349
+      },
+      {
+        "tag": "direct_seed_3407",
+        "epoch": 1,
+        "seconds": 36.53,
+        "train_loss": 1.1170483827590942,
+        "val_loss": 0.9560457468032837,
+        "ram_available_gb": 7.327
+      },
+      {
+        "tag": "direct_seed_3407",
+        "epoch": 2,
+        "seconds": 36.38,
+        "train_loss": 0.8980422019958496,
+        "val_loss": 0.9479387402534485,
+        "ram_available_gb": 7.338
+      },
+      {
+        "tag": "direct_seed_3407",
+        "epoch": 3,
+        "seconds": 36.38,
+        "train_loss": 0.893782377243042,
+        "val_loss": 0.9420531392097473,
+        "ram_available_gb": 7.327
+      },
+      {
+        "tag": "direct_seed_3407",
+        "epoch": 4,
+        "seconds": 36.4,
+        "train_loss": 0.8890324234962463,
+        "val_loss": 0.9371284246444702,
+        "ram_available_gb": 7.321
+      },
+      {
+        "tag": "direct_seed_3407",
+        "epoch": 5,
+        "seconds": 36.63,
+        "train_loss": 0.8893631100654602,
+        "val_loss": 0.9380523562431335,
+        "ram_available_gb": 7.322
+      },
+      {
+        "tag": "direct_seed_3407",
+        "epoch": 6,
+        "seconds": 36.21,
+        "train_loss": 0.8777592182159424,
+        "val_loss": 0.9424529671669006,
+        "ram_available_gb": 7.323
+      }
+    ],
+    "throughput_probe": null,
+    "gpu_peak_memory_gb": 0.1881,
+    "reused_marker": false
+  },
+  "refit": {
+    "tag": "direct_refit_seed_3407",
+    "seed": 3407,
+    "params": {
+      "hidden_size": 16,
+      "hidden_continuous_size": 8,
+      "attention_head_size": 4,
+      "dropout": 0.3,
+      "learning_rate": 0.0003
+    },
+    "fidelity": {
+      "max_epochs": 5,
+      "patience": 10,
+      "train_window_fraction": 0.25,
+      "checkpoint": "last"
+    },
+    "n_parameters": 35112,
+    "best_checkpoint": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2023_20261225_130314_173635_vs02/models/TFT_direct_refit_seed_3407/last.ckpt",
+    "best_val_quantile_loss": 0.9052330851554871,
+    "fit_seconds": 217.61000801099908,
+    "epochs_ran": 5,
+    "global_step": 840,
+    "epochs": [
+      {
+        "tag": "direct_refit_seed_3407",
+        "epoch": 0,
+        "seconds": 43.01,
+        "train_loss": null,
+        "val_loss": 0.9391252994537354,
+        "ram_available_gb": 7.331
+      },
+      {
+        "tag": "direct_refit_seed_3407",
+        "epoch": 1,
+        "seconds": 42.63,
+        "train_loss": 1.0870609283447266,
+        "val_loss": 0.92881178855896,
+        "ram_available_gb": 7.308
+      },
+      {
+        "tag": "direct_refit_seed_3407",
+        "epoch": 2,
+        "seconds": 43.09,
+        "train_loss": 0.9046923518180847,
+        "val_loss": 0.9206531047821045,
+        "ram_available_gb": 7.316
+      },
+      {
+        "tag": "direct_refit_seed_3407",
+        "epoch": 3,
+        "seconds": 43.14,
+        "train_loss": 0.9027987718582153,
+        "val_loss": 0.9140567779541016,
+        "ram_available_gb": 7.316
+      },
+      {
+        "tag": "direct_refit_seed_3407",
+        "epoch": 4,
+        "seconds": 43.19,
+        "train_loss": 0.8995563983917236,
+        "val_loss": 0.9052330851554871,
+        "ram_available_gb": 7.31
+      }
+    ],
+    "throughput_probe": null,
+    "gpu_peak_memory_gb": 0.1881,
+    "reused_marker": false
+  },
+  "alignment": {
+    "VALID": {
+      "n_origins": 8256,
+      "origin_min": 35064,
+      "origin_max": 43319,
+      "target_min": 35400,
+      "target_max": 43655,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8256,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 0,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 3.5078938864785414e-07,
+      "decoder_target_max_abs_diff": 3.5078938864785414e-07
+    },
+    "TEST": {
+      "n_origins": 8418,
+      "origin_min": 43824,
+      "origin_max": 52247,
+      "target_min": 44160,
+      "target_max": 52583,
+      "exact_origin_alignment": true,
+      "target_consistency_vs_split_data": {
+        "n_compared": 8418,
+        "max_abs_diff": 0.0,
+        "share_within_1e-6": 1.0
+      },
+      "windows_excluded_missing_target": 6,
+      "decoder_target_vs_TT_anomaly_max_abs_diff": 2.3813456984100867e-07,
+      "decoder_target_max_abs_diff": 2.3813456984100867e-07
+    }
+  },
+  "known_reals": [
+    "k_hour",
+    "k_hour_sin",
+    "k_hour_cos",
+    "k_month_sin",
+    "k_month_cos",
+    "k_doy_sin",
+    "k_doy_cos"
+  ],
+  "unknown_reals": [
+    "TT_anomaly",
+    "HR",
+    "RR",
+    "PP",
+    "FF",
+    "DD_sin",
+    "DD_cos",
+    "DPD",
+    "CLIM_ONI",
+    "CLIM_MJO_PC1",
+    "CLIM_MJO_PC2",
+    "CLIM_MJO_AMP"
+  ],
+  "fit_seconds_total": 475.1533485629989
+}

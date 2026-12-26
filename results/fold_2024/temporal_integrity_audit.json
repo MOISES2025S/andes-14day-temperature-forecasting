@@ -1,21 +1,43 @@
 {
-  "horizon_hours_observed": [
-    336.0
-  ],
-  "train_valid_overlap": 0,
-  "train_test_overlap": 0,
-  "valid_test_overlap": 0,
-  "feature_leakage_candidates": [],
   "fold_test_year": 2024,
   "embargo_hours": 168,
-  "excluded_missing_targets": {
-    "TRAIN": 566,
-    "VALID": 6,
-    "TEST": 71
+  "refit_train_valid": true,
+  "refit_tft": true,
+  "climatology_observed_only": true,
+  "contexts": {
+    "SEL": {
+      "fit_end": "2022-12-31 23:00:00",
+      "climatology_hours_used": 43258,
+      "n": {
+        "TRAIN": 42754,
+        "VALID": 8250,
+        "TEST": 8377
+      }
+    },
+    "FIN": {
+      "fit_end": "2023-12-31 23:00:00",
+      "climatology_hours_used": 52010,
+      "n": {
+        "TRAIN": 51506,
+        "VALID": 8250,
+        "TEST": 8377
+      }
+    },
+    "INNER1": {
+      "fit_end": "2021-12-31 23:00:00",
+      "climatology_hours_used": 34498,
+      "n": {
+        "TRAIN": 33994,
+        "VALID": 8256,
+        "TEST": 0
+      }
+    }
   },
   "excluded_calendar_features": [
     "day",
-    "dayofweek"
+    "dayofweek",
+    "dayofyear",
+    "month"
   ],
   "status": "PASS"
 }

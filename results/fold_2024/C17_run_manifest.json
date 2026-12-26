@@ -1,32 +1,30 @@
 {
   "project": "C17-ANDEAN",
-  "pipeline_version": "v06.2",
-  "run_id": "C17_ANDEAN_V06_F2024_20261207_165711_771560",
+  "pipeline_version": "Vs02",
+  "run_id": "C17_ANDEAN_VS02_F2024_20261224_160008_706215",
   "experiment_status": "COMPLETE",
   "source_csv": "/content/drive/MyDrive/C-17-ANDEAN/data/IGP_EstacionEMA_data_2018_2025.csv",
   "source_csv_sha256": "16eac745a96277b467300e461a7be5fd57df07228ed9d0c798d14d4d2222f410",
   "raw_parquet": "/content/drive/MyDrive/C-17-ANDEAN/data/IGP_EstacionEMA_data_2018_2025_raw_zstd.parquet",
   "raw_parquet_sha256": "037851a50f0917a086d2ce0cc01acc3fb55fca286d24099f585d18c6546c10c3",
-  "processed_parquet": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_V06_F2024_20261207_165711_771560/data/dataset_huayao_preprocessed_zstd.parquet",
-  "processed_parquet_sha256": "c70994f79050e6a653ae54945dacada186561a10aadba27690aa02a267d5ae9c",
+  "processed_parquet": "/content/drive/MyDrive/C-17-ANDEAN/outputs/C17_ANDEAN_VS02_F2024_20261224_160008_706215/data/dataset_huayao_preprocessed_zstd.parquet",
+  "processed_parquet_sha256": "2bfeab61e036dcf269b474445a009fda28c76d905334f42c4cb30e487ceead32",
   "raw_shape": [
     70128,
     12
   ],
   "processed_shape": [
     70128,
-    87
+    90
   ],
-  "feature_count": 79,
+  "feature_count": 80,
   "features": [
-    "month",
     "hour",
     "TT",
     "HR",
     "RR",
     "PP",
     "FF",
-    "dayofyear",
     "TT_missing",
     "HR_missing",
     "RR_missing",
@@ -96,6 +94,9 @@
     "HR_roll_mean_168",
     "DPD_roll_mean_168",
     "CLIM_ONI",
+    "CLIM_MJO_PC1",
+    "CLIM_MJO_PC2",
+    "CLIM_MJO_AMP",
     "TT_climatology",
     "TT_anomaly"
   ],
@@ -127,11 +128,13 @@
   "exclude_missing_targets": true,
   "excluded_calendar_features": [
     "day",
-    "dayofweek"
+    "dayofweek",
+    "dayofyear",
+    "month"
   ],
-  "code_version": "v1.0.0",
+  "code_version": "v2.0.0",
   "hardware": {
-    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
     "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
     "torch": "2.14.1+cu130",
     "cuda_available": true,
@@ -145,10 +148,10 @@
     "neural_train_window_fraction": 0.25,
     "tft_hpo_max_epochs": 3,
     "tft_hpo_window_fraction": 0.25,
-    "fast_profile_sensitivity": false,
+    "fast_profile_sensitivity": true,
     "dew_point_depression": true,
     "climate_indices": true,
-    "ablations": false,
+    "ablations": true,
     "seeds": [
       42,
       123,
@@ -168,12 +171,14 @@
     "exclude_missing_targets": true,
     "excluded_calendar_features": [
       "day",
-      "dayofweek"
+      "dayofweek",
+      "dayofyear",
+      "month"
     ],
-    "code_version": "v1.0.0",
+    "code_version": "v2.0.0",
     "tft_short_horizon_check": true,
     "frost_threshold_c": 0.0,
-    "pipeline_version": "v06.2",
+    "pipeline_version": "Vs02",
     "tft_short_horizon_hours": 24,
     "tft_short_seeds": "ALL",
     "tft_short_check_all_folds": true,
@@ -211,6 +216,47 @@
         0.95
       ]
     },
+    "vs02": {
+      "refit_train_valid": true,
+      "refit_tft": true,
+      "oni_lag_months": 3,
+      "ridge_alphas": 15,
+      "hpo_boosting_trials": 25,
+      "hpo_inner_valid_years": 2,
+      "lstm_hpo_trials": 8,
+      "ablation_families": [
+        "Ridge",
+        "XGBoost",
+        "LightGBM",
+        "CatBoost",
+        "LSTM"
+      ],
+      "ablation_variants": [
+        "no_DPD",
+        "no_ONI",
+        "no_MJO",
+        "no_doy",
+        "raw_target"
+      ],
+      "tft_direct": true,
+      "daily_targets": true,
+      "frost_thresholds_c": [
+        0.0,
+        2.0,
+        3.0
+      ],
+      "block_sensitivity_hours": [
+        336,
+        720,
+        1440
+      ],
+      "lightgbm_cqr": true,
+      "s2s_comparison": true,
+      "sensitivity_seeds": [
+        42,
+        123
+      ]
+    },
     "run_hpo": true,
     "hpo_trials_per_family": 4,
     "bootstrap_block_hours": 336,
@@ -239,44 +285,65 @@
   },
   "selected_hyperparameters": {
     "Ridge": {
-      "config_id": 0,
+      "config_id": 12,
       "params": {
-        "alpha": 1.0
+        "alpha": 10000.0
       },
       "rule": "min_valid_RMSE_anomaly"
     },
     "XGBoost": {
-      "config_id": 3,
+      "config_id": 17,
       "params": {
         "max_depth": 3,
-        "learning_rate": 0.05,
-        "subsample": 0.7,
-        "colsample_bytree": 0.7,
-        "reg_lambda": 1.0,
-        "min_child_weight": 20
+        "learning_rate": 0.038841701443629535,
+        "subsample": 0.7807963695439609,
+        "colsample_bytree": 0.5444630948957105,
+        "reg_lambda": 0.2225453509973057,
+        "min_child_weight": 6
       },
       "rule": "min_valid_RMSE_anomaly"
     },
     "LightGBM": {
-      "config_id": 3,
+      "config_id": 18,
       "params": {
         "num_leaves": 7,
-        "learning_rate": 0.05,
-        "subsample": 0.7,
-        "colsample_bytree": 0.7,
-        "reg_lambda": 1.0,
-        "min_child_samples": 200
+        "learning_rate": 0.07770080140074918,
+        "subsample": 0.6280267272725888,
+        "colsample_bytree": 0.51939122771601,
+        "reg_lambda": 0.16029557320851798,
+        "min_child_samples": 19
       },
       "rule": "min_valid_RMSE_anomaly"
     },
     "CatBoost": {
-      "config_id": 1,
+      "config_id": 22,
       "params": {
-        "depth": 4,
-        "learning_rate": 0.05,
-        "l2_leaf_reg": 10.0
+        "depth": 7,
+        "learning_rate": 0.08876463609992401,
+        "l2_leaf_reg": 8.87794684366734
       },
       "rule": "min_valid_RMSE_anomaly"
+    },
+    "LightGBM_Q": {
+      "config_id": -1,
+      "params": {
+        "num_leaves": 7,
+        "learning_rate": 0.07770080140074918,
+        "subsample": 0.6280267272725888,
+        "colsample_bytree": 0.51939122771601,
+        "reg_lambda": 0.16029557320851798,
+        "min_child_samples": 19
+      },
+      "per_quantile": {
+        "0.05": "smoother",
+        "0.10": "smoother",
+        "0.25": "point_params",
+        "0.50": "smoother",
+        "0.75": "slower",
+        "0.90": "slower",
+        "0.95": "smoother"
+      },
+      "rule": "min VALID pinball per quantile among LGBMQ_VARIANTS"
     },
     "LSTM": {
       "config_id": 1,
@@ -289,12 +356,12 @@
       "rule": "min_valid_RMSE_anomaly"
     },
     "TFT": {
-      "config_id": 0,
+      "config_id": 3,
       "params": {
-        "hidden_size": 16,
+        "hidden_size": 8,
         "hidden_continuous_size": 8,
-        "attention_head_size": 4,
-        "dropout": 0.1,
+        "attention_head_size": 2,
+        "dropout": 0.2,
         "learning_rate": 0.001
       },
       "rule": "min_valid_RMSE_anomaly"
@@ -308,48 +375,114 @@
         "file": "/content/drive/MyDrive/C-17-ANDEAN/data/climate_indices/oni.ascii.txt",
         "status": "cache",
         "sha256": "118c563331335c8649cdc2677e6be7ae89d1259d901345fcddbc2857af280f7f",
+        "file_modified_utc": "2026-11-30T15:00:16+00:00",
         "coverage": [
           "1950-01-01",
           "2026-09-01"
         ],
-        "availability_rule": "season centred on month m-2 for an origin in month m (ends at m-1)",
+        "availability_rule": "season centred on month m-3 for an origin in month m (ends at m-2); always released before the origin",
+        "vintage_note": "archived ERSSTv5 values (revised after first release), not real-time vintages",
         "rows_missing_before_fill": 0,
         "train_median_fill": -0.35
       },
-      "RMM": {
-        "url": "http://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt",
-        "error": "ValueError('INSUFFICIENT_COVERAGE: RMM termina en 2024-02-24, se requiere hasta 2025-12-30 (fin de TEST). Se excluye para no usar valores congelados por relleno hacia adelante.')",
-        "status": "INSUFFICIENT_COVERAGE"
+      "MJO": {
+        "tried": [
+          {
+            "name": "BoM_RMM",
+            "url": "http://www.bom.gov.au/climate/mjo/graphics/rmm.74toRealtime.txt",
+            "file": "/content/drive/MyDrive/C-17-ANDEAN/data/climate_indices/rmm.74toRealtime.txt",
+            "status": "INSUFFICIENT_COVERAGE",
+            "coverage": [
+              "1974-06-01",
+              "2024-02-24"
+            ],
+            "sha256": "4e5757c7104ca3063a051bb6fa8f7ffd56e81a01bcc3b67c0fe4bf720761af11",
+            "error": "ValueError('INSUFFICIENT_COVERAGE: termina en 2024-02-24, se requiere hasta 2025-12-30 (fin de TEST)')",
+            "selected": false
+          },
+          {
+            "name": "PSL_ROMI",
+            "url": "https://psl.noaa.gov/mjo/mjoindex/romi.cpcolr.1x.txt",
+            "file": "/content/drive/MyDrive/C-17-ANDEAN/data/climate_indices/romi.cpcolr.1x.txt",
+            "status": "cache",
+            "coverage": [
+              "1991-01-01",
+              "2026-12-19"
+            ],
+            "sha256": "20d0314918c17570b9d4de05674596ec5a765c60e82a2a253db6a0916389045c",
+            "availability_rule": "daily value of day D-1 for an origin on day D",
+            "selected": true
+          }
+        ],
+        "selected": "PSL_ROMI"
       }
     },
     "features": [
-      "CLIM_ONI"
+      "CLIM_ONI",
+      "CLIM_MJO_PC1",
+      "CLIM_MJO_PC2",
+      "CLIM_MJO_AMP"
     ],
+    "oni_lag_months": 3,
+    "download_utc": "2026-12-24T16:00:23.042258+00:00",
     "train_summary": {
       "CLIM_ONI": {
         "count": 43824.0,
-        "mean": -0.1674,
-        "std": 0.6724,
+        "mean": -0.16,
+        "std": 0.6665,
         "min": -1.11,
         "25%": -0.76,
         "50%": -0.35,
         "75%": 0.51,
         "max": 1.05
+      },
+      "CLIM_MJO_PC1": {
+        "count": 43824.0,
+        "mean": 0.0147,
+        "std": 0.9186,
+        "min": -2.8593,
+        "25%": -0.6273,
+        "50%": -0.0277,
+        "75%": 0.6716,
+        "max": 2.7163
+      },
+      "CLIM_MJO_PC2": {
+        "count": 43824.0,
+        "mean": 0.0039,
+        "std": 0.8428,
+        "min": -3.4912,
+        "25%": -0.5434,
+        "50%": 0.0325,
+        "75%": 0.5981,
+        "max": 2.2199
+      },
+      "CLIM_MJO_AMP": {
+        "count": 43824.0,
+        "mean": 1.1092,
+        "std": 0.5692,
+        "min": 0.0406,
+        "25%": 0.6932,
+        "50%": 1.0359,
+        "75%": 1.4453,
+        "max": 3.817
       }
     },
-    "processed_parquet_sha256": "c70994f79050e6a653ae54945dacada186561a10aadba27690aa02a267d5ae9c"
+    "processed_parquet_sha256": "2bfeab61e036dcf269b474445a009fda28c76d905334f42c4cb30e487ceead32"
   },
   "climate_features": [
-    "CLIM_ONI"
+    "CLIM_ONI",
+    "CLIM_MJO_PC1",
+    "CLIM_MJO_PC2",
+    "CLIM_MJO_AMP"
   ],
   "dew_point_depression": true,
   "model_failures": [],
   "tft_methodological_validation": {
     "fold_test_year": 2024,
-    "pipeline_version": "v06.2",
+    "pipeline_version": "Vs02",
     "overall_status": "WARNING",
     "methodologically_validated": true,
-    "n_audits": 8,
+    "n_audits": 12,
     "audits": [
       {
         "tag": "H24_short_check_seed_123",
@@ -380,17 +513,45 @@
         "uses_recent_target_information": true
       },
       {
+        "tag": "H336_refit_seed_123",
+        "status": "WARNING",
+        "n_critical": 0,
+        "n_warnings": 1,
+        "uses_recent_target_information": false
+      },
+      {
+        "tag": "H336_refit_seed_2025",
+        "status": "WARNING",
+        "n_critical": 0,
+        "n_warnings": 1,
+        "uses_recent_target_information": false
+      },
+      {
+        "tag": "H336_refit_seed_3407",
+        "status": "WARNING",
+        "n_critical": 0,
+        "n_warnings": 1,
+        "uses_recent_target_information": false
+      },
+      {
+        "tag": "H336_refit_seed_42",
+        "status": "WARNING",
+        "n_critical": 0,
+        "n_warnings": 1,
+        "uses_recent_target_information": false
+      },
+      {
         "tag": "H336_seed_123",
         "status": "WARNING",
         "n_critical": 0,
-        "n_warnings": 2,
+        "n_warnings": 1,
         "uses_recent_target_information": false
       },
       {
         "tag": "H336_seed_2025",
         "status": "WARNING",
         "n_critical": 0,
-        "n_warnings": 2,
+        "n_warnings": 1,
         "uses_recent_target_information": false
       },
       {
@@ -404,7 +565,7 @@
         "tag": "H336_seed_42",
         "status": "WARNING",
         "n_critical": 0,
-        "n_warnings": 2,
+        "n_warnings": 1,
         "uses_recent_target_information": false
       }
     ],
@@ -415,160 +576,207 @@
     {
       "phase": "P00_HARDWARE",
       "status": "PASS",
-      "elapsed_seconds": 0.0255
+      "elapsed_seconds": 0.0263
     },
     {
       "phase": "DATA_01_CSV_AUDIT",
       "status": "PASS",
-      "elapsed_seconds": 0.2509
+      "elapsed_seconds": 0.1345
     },
     {
       "phase": "DATA_02_CSV_TO_RAW_PARQUET_ZSTD",
       "status": "PASS",
-      "elapsed_seconds": 3.3997
+      "elapsed_seconds": 2.5401
     },
     {
       "phase": "DATA_03_STORAGE_BENCHMARK",
       "status": "PASS",
-      "elapsed_seconds": 1.9858
+      "elapsed_seconds": 1.4628
     },
     {
       "phase": "DATA_04_PREPROCESS_FEATURE_ENGINEERING",
       "status": "PASS",
-      "elapsed_seconds": 5.3042
+      "elapsed_seconds": 7.4365
     },
     {
       "phase": "DATA_05_WRITE_PROCESSED_PARQUET",
       "status": "PASS",
-      "elapsed_seconds": 1.883
+      "elapsed_seconds": 2.0684
     },
     {
       "phase": "DATA_04B_CLIMATE_INDICES",
       "status": "PASS",
-      "elapsed_seconds": 2.1596
+      "elapsed_seconds": 2.5475
     },
     {
       "phase": "DATA_06_TARGET_CLIMATOLOGY_PURGED_SPLIT",
       "status": "PASS",
-      "elapsed_seconds": 3.6764
+      "elapsed_seconds": 2.4674
     },
     {
       "phase": "P06B_RESOURCE_CAPACITY_AUDIT",
       "status": "PASS",
-      "elapsed_seconds": 0.0426
+      "elapsed_seconds": 0.0307
     },
     {
       "phase": "P21_DATA_QUALITY_AUDIT",
       "status": "PASS",
-      "elapsed_seconds": 0.7425
+      "elapsed_seconds": 0.3857
     },
     {
       "phase": "MODEL_07_BASELINES",
       "status": "PASS",
-      "elapsed_seconds": 0.2763
+      "elapsed_seconds": 1.6512
     },
     {
       "phase": "MODEL_07B_RIDGE_BASELINE",
       "status": "PASS",
-      "elapsed_seconds": 0.5739
+      "elapsed_seconds": 7.5391
     },
     {
       "phase": "MODEL_07C_CLIMATOLOGY_QUANTILES",
       "status": "PASS",
-      "elapsed_seconds": 0.2028
+      "elapsed_seconds": 0.2361
     },
     {
       "phase": "MODEL_08_TABULAR_MODELS_HPO_4_SEEDS",
       "status": "PASS",
-      "elapsed_seconds": 81.6365
+      "elapsed_seconds": 569.2569
     },
     {
       "phase": "MODEL_08B_LIGHTGBM_QUANTILE_4_SEEDS",
       "status": "PASS",
-      "elapsed_seconds": 66.9375
-    },
-    {
-      "phase": "MODEL_08C_ABLATIONS",
-      "status": "PASS",
-      "elapsed_seconds": 0.0277
+      "elapsed_seconds": 159.8627
     },
     {
       "phase": "MODEL_09A_LSTM_HPO",
       "status": "PASS",
-      "elapsed_seconds": 59.1188
+      "elapsed_seconds": 87.5373
     },
     {
       "phase": "MODEL_09_LSTM_SEED_42",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 16.3846
+      "elapsed_seconds": 26.0259
     },
     {
       "phase": "MODEL_09_LSTM_SEED_123",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 16.9864
+      "elapsed_seconds": 25.435
     },
     {
       "phase": "MODEL_09_LSTM_SEED_2025",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 14.4958
+      "elapsed_seconds": 25.0329
     },
     {
       "phase": "MODEL_09_LSTM_SEED_3407",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 14.8048
+      "elapsed_seconds": 28.5734
+    },
+    {
+      "phase": "MODEL_08C_ABLATIONS",
+      "status": "PASS",
+      "elapsed_seconds": 494.3014
     },
     {
       "phase": "MODEL_10A_TFT_HPO",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 993.1466
+      "elapsed_seconds": 924.8583
     },
     {
       "phase": "MODEL_10_TFT_SEED_42",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 316.7214
+      "elapsed_seconds": 278.742
     },
     {
       "phase": "MODEL_10_TFT_SEED_123",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 315.084
+      "elapsed_seconds": 360.5295
     },
     {
       "phase": "MODEL_10_TFT_SEED_2025",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 313.3119
+      "elapsed_seconds": 362.9197
     },
     {
       "phase": "MODEL_10_TFT_SEED_3407",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 315.659
+      "elapsed_seconds": 286.7198
+    },
+    {
+      "phase": "MODEL_10B_TFT_PROFILE_SENSITIVITY",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 896.3303
     },
     {
       "phase": "MODEL_10C_TFT_ENSEMBLE_HORIZON",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 1.5637
+      "elapsed_seconds": 1.767
     },
     {
       "phase": "MODEL_10D_TFT_SHORT_HORIZON_CHECK",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 1428.6696
+      "elapsed_seconds": 978.3828
     },
     {
       "phase": "MODEL_10E_TFT_SHORT_LEAD_STATISTICS",
       "status": "PASS",
       "optional": true,
-      "elapsed_seconds": 62.3271
+      "elapsed_seconds": 99.9574
+    },
+    {
+      "phase": "MODEL_10F_TFT_DIRECT_SEED_42",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 297.4506
+    },
+    {
+      "phase": "MODEL_10F_TFT_DIRECT_SEED_123",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 504.6714
+    },
+    {
+      "phase": "MODEL_10F_TFT_DIRECT_SEED_2025",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 361.6773
+    },
+    {
+      "phase": "MODEL_10F_TFT_DIRECT_SEED_3407",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 363.4211
+    },
+    {
+      "phase": "MODEL_11_DAILY_TARGETS",
+      "status": "PASS",
+      "elapsed_seconds": 160.5681
+    },
+    {
+      "phase": "P22E_DAILY_TARGET_VERIFICATION",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 3.3664
+    },
+    {
+      "phase": "P22E_DAILY_FROST_VERIFICATION",
+      "status": "PASS",
+      "optional": true,
+      "elapsed_seconds": 19.3488
     }
   ],
-  "created_utc": "2026-12-07T18:04:43.125684+00:00"
+  "created_utc": "2026-12-24T18:02:56.831643+00:00"
 }
